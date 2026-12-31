@@ -2,287 +2,2760 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e8c9">
-<title>Happy New Year, My Sunshine 🌻</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Our Little World ♡</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@500;600;700&display=swap');
-:root{--paper:#fff8e9;--ink:#514034;--rust:#bd654b;--green:#657b4b;--gold:#e6a82f;--pink:#e8a5a0}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background-color:#f4dfbd;background-image:radial-gradient(#d9b98d 0.7px,transparent .7px);background-size:13px 13px}
-.page{width:min(760px,100%);margin:auto;padding:16px 12px 28px}
-.book-heading{text-align:center;font-family:'Caveat',cursive;color:#a94f37;font-size:24px;margin:0 0 10px}
-.book-stage{position:relative;width:100%;height:min(79vh,850px);min-height:590px;perspective:1800px;filter:drop-shadow(0 12px 18px #72512b30)}
-.book-page{position:absolute;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;border-radius:5px 12px 12px 5px;transform-origin:left center;backface-visibility:hidden;background:var(--paper);box-shadow:inset 12px 0 18px -18px #4b321d,0 2px 5px #72512b20;scrollbar-width:thin;scrollbar-color:#d5b98e transparent}
-.book-page.active{display:block;z-index:2}
-.book-page.turn-forward{display:block;z-index:4;animation:turnForward .68s cubic-bezier(.55,.05,.35,1) forwards}
-.book-page.turn-back{display:block;z-index:4;animation:turnBack .68s cubic-bezier(.55,.05,.35,1) forwards}
-@keyframes turnForward{0%{transform:rotateY(0);box-shadow:0 2px 5px #72512b20}45%{box-shadow:-18px 4px 24px #4a321c35}100%{transform:rotateY(-180deg);box-shadow:-2px 2px 5px #72512b10}}
-@keyframes turnBack{0%{transform:rotateY(0)}45%{box-shadow:18px 4px 24px #4a321c35}100%{transform:rotateY(180deg)}}
-.book-page>.scrap{min-height:100%;margin:0;border:0;box-shadow:none;border-radius:5px 12px 12px 5px}
-.book-page>.closing-page{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px;background:#fff8e9}
-.book-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px auto 0}
-.turn-btn{border:1px solid #c99b6b;background:#fff7e8;color:#8f503d;border-radius:24px;padding:10px 20px;font:600 14px 'DM Sans',sans-serif;box-shadow:0 3px 0 #d5b58d;cursor:pointer;min-width:104px}
-.turn-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
-.page-count{font:20px 'Caveat',cursive;color:#796b51;min-width:72px;text-align:center}
-.book-hint{text-align:center;font:19px 'Caveat',cursive;color:#7b8358;margin:8px 0 0}
-.book-edge{position:absolute;top:8px;bottom:8px;right:-5px;width:9px;border-radius:0 5px 5px 0;background:repeating-linear-gradient(180deg,#f7e8cd 0 4px,#dfc9a8 4px 5px);z-index:-1}
-.scrap{position:relative;background:var(--paper);padding:clamp(22px,5vw,48px);box-shadow:0 8px 25px #72512b20;border:1px solid #e9d5b5;overflow:hidden}
-.scrap:before{content:"";position:absolute;inset:10px;border:1px dashed #d9bd96;pointer-events:none}
-.cover{text-align:center;border-radius:4px 4px 2px 2px;background:linear-gradient(145deg,#fff9ec,#f9e9cf)}
-.kicker{font-family:'Caveat',cursive;color:var(--rust);font-size:clamp(23px,5vw,30px);margin:4px 0}
-h1,h2{font-family:'Playfair Display',serif}
-h1{font-size:clamp(36px,8vw,62px);line-height:1.02;margin:8px 0 5px;color:#a94f37}
-.sub{font-family:'Caveat',cursive;font-size:25px;color:#6b7c4c;margin:8px 0 0}
-.sunflower-bunch{height:300px;max-width:470px;margin:10px auto 0;position:relative}
-.wrap{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:210px;height:142px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:repeating-linear-gradient(105deg,#d99c78 0 13px,#e8b89a 13px 25px);border:2px solid #c88466}
-.wrap:after{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:#f2c7a8;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%)}
-.ribbon{position:absolute;z-index:5;bottom:82px;left:50%;transform:translateX(-50%);width:58px;height:25px;border-radius:50%;border:5px solid #a84f43;background:#d17b68}
-.ribbon:before,.ribbon:after{content:"";position:absolute;top:8px;width:28px;height:28px;border:5px solid #a84f43}
-.ribbon:before{right:32px;transform:rotate(35deg);border-radius:4px 18px 4px 18px}
-.ribbon:after{left:32px;transform:rotate(-35deg);border-radius:18px 4px 18px 4px}
-.stems{position:absolute;bottom:115px;left:50%;width:8px;height:120px;background:#71844f;border-radius:8px;transform:translateX(-50%) rotate(-2deg)}
-.stems:before,.stems:after{content:"";position:absolute;width:65px;height:26px;background:#71844f;border-radius:100% 0 100% 0}
-.stems:before{left:-54px;top:48px;transform:rotate(20deg)}
-.stems:after{left:0;top:72px;transform:rotate(-22deg) scaleX(-1)}
-.flower{position:absolute;width:92px;height:92px;border-radius:50%;background:repeating-conic-gradient(from 4deg,#f9d65c 0deg 11deg,#e8a92f 11deg 16deg,transparent 16deg 22.5deg);filter:drop-shadow(0 3px 2px #9d6b2c40);transform:scale(.08);animation:bloom 1.15s cubic-bezier(.2,.8,.25,1) forwards}
-@keyframes bloom{0%{transform:scale(.08) rotate(-35deg);opacity:.2}70%{transform:scale(1.08) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
-.f2{animation-delay:.15s}.f3{animation-delay:.3s}.f4{animation-delay:.45s}.f5{animation-delay:.6s}
-@media(prefers-reduced-motion:reduce){.flower{animation:none;transform:scale(1)}}
-.flower:after{content:"";position:absolute;width:35px;height:35px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#9c6132,#60391f 70%);border:3px dotted #d49b45}
-.f1{left:calc(50% - 128px);top:45px;transform:rotate(-17deg) scale(.9)}
-.f2{left:calc(50% - 50px);top:5px;transform:scale(1.12)}
-.f3{left:calc(50% + 43px);top:55px;transform:rotate(15deg) scale(.92)}
-.f4{left:calc(50% - 90px);top:110px;transform:scale(.7)}
-.f5{left:calc(50% + 8px);top:115px;transform:scale(.72)}
-.leaf{position:absolute;width:72px;height:29px;background:#7f965b;border-radius:100% 0 100% 0;z-index:2}
-.l1{left:calc(50% - 145px);bottom:105px;transform:rotate(12deg)}
-.l2{left:calc(50% + 70px);bottom:115px;transform:rotate(185deg)}
-.caption{font-family:'Caveat',cursive;font-size:24px;color:#71804f;margin:0 0 8px}
-.sticker{position:absolute;font-size:26px;z-index:4}
-.sticker.s1{top:26px;left:24px;transform:rotate(-15deg)}
-.sticker.s2{right:25px;bottom:25px;transform:rotate(12deg)}
-.section{margin-top:26px;border-radius:3px;background:#fff9ee}
-.section-title{text-align:center;font-family:'Caveat',cursive;font-size:35px;color:#a94f37;margin:0 0 18px}
-.photos{position:relative;min-height:445px;display:flex;align-items:flex-start;justify-content:center;gap:0;padding:12px 0 25px;flex-wrap:wrap}
-.polaroid{position:relative;width:43%;max-width:250px;padding:9px 9px 36px;background:#fff;border:1px solid #e6dccb;box-shadow:0 7px 15px #5d43251c}
-.polaroid img{display:block;width:100%;height:172px;object-fit:cover;background:#f1e6d5}
-.polaroid p{position:absolute;bottom:5px;left:6px;right:6px;margin:0;text-align:center;font-family:'Caveat',cursive;font-size:19px;color:#6b624f}
-.photo-one{transform:rotate(-7deg) translate(7px,8px);z-index:1}
-.photo-two{transform:rotate(7deg) translate(-5px,25px);z-index:2}
-.photo-three{width:43%;max-width:250px;transform:rotate(-2deg) translateY(-2px);z-index:3;margin-top:-2px}
-.photo-three .tape{background:#d6bd83;left:39%;transform:rotate(-4deg)}
-.tape{position:absolute;top:-12px;left:35%;width:75px;height:22px;background:#e9bd8cbb;transform:rotate(-7deg)}
-.photo-two .tape{background:#d7a7a5c9;transform:rotate(8deg);left:38%}
-.note{font-family:'Caveat',cursive;font-size:21px;color:#7a8357;text-align:center;margin:0}
-.letter{background:#fffaf0;line-height:1.82;font-size:15.5px;position:relative}
-.letter:after{content:"✿";position:absolute;right:24px;top:14px;color:#e4b34c;font-size:29px;opacity:.7}
-.letter h2{font-size:clamp(27px,6vw,37px);color:#a94f37;margin:0 0 12px;text-align:center}
-.salutation{font-family:'Caveat',cursive;font-size:27px;color:#a95b47;margin:12px 0}
-.letter p{margin:0 0 15px}
-.letter strong{color:#a94f37}
-.signature{font-family:'Caveat',cursive;font-size:27px;color:#a94f37;text-align:right;margin-top:20px!important}
-.footer{text-align:center;font-family:'Caveat',cursive;font-size:24px;color:#748251;margin:22px 0 0}
-.tiny{font-size:12px;color:#9b8468;text-align:center;margin-top:8px}
-.timeline{padding:28px 22px 24px;background:#fff5e4}
-.timeline-list{max-width:440px;margin:0 auto;position:relative;padding-left:28px}
-.timeline-list:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#d9b77d}
-.moment{position:relative;margin:0 0 22px;padding:0 0 0 12px}
-.moment:last-child{margin-bottom:0}
-.moment:before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:#e6a82f;border:3px solid #fff5e4;box-shadow:0 0 0 1px #c9964a}
-.moment h3{font-family:'Caveat',cursive;font-size:26px;color:#a94f37;margin:0 0 2px}
-.moment p{font-size:14px;line-height:1.55;margin:0;color:#74604c}
-.video-memory{max-width:490px;margin:26px auto 0;padding:12px 12px 15px;background:#fff;border:1px solid #e6dccb;box-shadow:0 7px 15px #5d43251c;transform:rotate(-1deg);position:relative}
-.video-memory:before{content:"";position:absolute;top:-10px;left:40%;width:82px;height:22px;background:#d9b6a0c9;transform:rotate(-3deg);z-index:2}
-.video-memory video{display:block;width:100%;max-height:255px;aspect-ratio:16/9;object-fit:contain;background:#33291f;border:1px solid #eadcc8}
-.video-caption{font:23px 'Caveat',cursive;color:#a94f37;text-align:center;margin:10px 0 0}
-.video-subcaption{font:17px 'Caveat',cursive;color:#778353;text-align:center;margin:2px 0 0}
-.envelope-area{text-align:center;padding:26px 15px 22px;background:#fff9ee}
-.envelope-intro{font-family:'Caveat',cursive;font-size:23px;color:#748251;margin:0 0 14px}
-.envelope-button{border:0;background:transparent;padding:8px;cursor:pointer;color:inherit;font:inherit}
-.envelope{width:154px;height:100px;margin:8px auto 12px;position:relative;background:#e8b8a0;border-radius:5px;box-shadow:0 6px 13px #68472b25;display:grid;place-items:center;overflow:hidden}
-.envelope:before{content:"";position:absolute;inset:0;background:#d9947e;clip-path:polygon(0 0,50% 58%,100% 0);z-index:2;transition:transform .5s;transform-origin:top}
-.envelope:after{content:"";position:absolute;inset:0;background:#efc7ad;clip-path:polygon(0 100%,50% 48%,100% 100%)}
-.envelope-heart{position:relative;z-index:3;font-size:28px;transition:opacity .25s}
-.envelope-button.open .envelope:before{transform:rotateX(180deg)}
-.envelope-button.open .envelope-heart{opacity:0}
-.envelope-hint{font-family:'Caveat',cursive;color:#a95b47;font-size:20px;margin:0}
-.hidden-note{display:none;max-width:420px;margin:16px auto 0;padding:19px 17px;background:#fff0d8;border:1px dashed #d7ae7a;border-radius:4px;font-family:'Caveat',cursive;font-size:23px;line-height:1.45;color:#76533e;transform:rotate(-1deg)}
-.hidden-note.show{display:block;animation:notePop .55s ease both}
-@keyframes notePop{from{opacity:0;transform:translateY(10px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}
-.end-stamp{width:max-content;max-width:100%;margin:28px auto 4px;padding:13px 22px;border:2px dashed #bd765f;border-radius:8px;color:#a94f37;font-family:'Caveat',cursive;font-size:27px;text-align:center;transform:rotate(-3deg);background:#fff0df;box-shadow:3px 4px 0 #d8b58a55}
-.end-stamp small{display:block;font-size:17px;color:#748251}
-
-@media(max-width:520px){
- .page{padding:10px 8px 22px}.book-stage{height:78vh;min-height:560px;perspective:1300px}
- .scrap{padding:24px 17px}.sunflower-bunch{height:270px;transform:scale(.88);transform-origin:top center;margin-bottom:-28px}
- .photos{min-height:390px;padding-top:10px}.polaroid{width:46%;padding:7px 7px 32px}.polaroid img{height:145px}.polaroid p{font-size:17px}.photo-three{width:46%;margin-top:-4px}
- .letter{font-size:14.5px;line-height:1.75}.book-controls{gap:10px}.turn-btn{min-width:94px;padding:10px 13px}
+body{
+ margin:0;
+ overflow:hidden;
+ background:#87ceeb;
+ font-family:Arial,sans-serif;
+ touch-action:none;
 }
-@media(prefers-reduced-motion:reduce){.book-page.turn-forward,.book-page.turn-back{animation-duration:.01ms}}
+canvas{
+ display:block;
+ touch-action:none;
+}
+#title{
+ position:fixed;
+ top:18px;
+ width:100%;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+ color:#ffe0f1;
+ text-shadow:0 0 15px #ff65c7;
+ pointer-events:none;
+ z-index:3;
+}
+#subtitle{
+ font-size:12px;
+ margin-top:5px;
+ font-weight:normal;
+}
+#status{
+ position:fixed;
+ top:76px;
+ width:100%;
+ text-align:center;
+ font-size:12px;
+ color:#fff0fa;
+ pointer-events:none;
+ z-index:3;
+}
+#joy{
+ position:fixed;
+ bottom:30px;
+ left:25px;
+ width:115px;
+ height:115px;
+ border:2px solid #ffffff90;
+ border-radius:50%;
+ background:#ffffff25;
+ touch-action:none;
+ z-index:5;
+}
+#knob{
+ position:absolute;
+ width:45px;
+ height:45px;
+ left:33px;
+ top:33px;
+ border-radius:50%;
+ background:#ffe4f5;
+ border:2px solid white;
+ pointer-events:none;
+}
+#hint{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ color:#fff0fa;
+ font-size:11px;
+ z-index:3;
+ pointer-events:none;
+ text-align:right;
+ line-height:1.6;
+}
+#memoryPopup{
+ position:fixed;
+ inset:0;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:#160e26dd;
+ z-index:10;
+ padding:25px;
+}
+#memoryCard{
+ width:100%;
+ max-width:340px;
+ padding:25px;
+ border:2px solid #ffc6e8;
+ border-radius:22px;
+ background:linear-gradient(145deg,#49315e,#251b3d);
+ text-align:center;
+ box-shadow:0 0 35px #ff8bc766;
+}
+#memoryCard h2{color:#ffc4e7}
+#memoryCard p{color:#fff0f8;line-height:1.6}
+#closeMemory{
+ padding:12px 25px;
+ border:0;
+ border-radius:30px;
+ background:#f5b3d5;
+ color:#39223d;
+ font-weight:bold;
+}
+#surprise{position:fixed;left:50%;bottom:165px;transform:translateX(-50%);display:none;z-index:6;padding:14px 24px;border:0;border-radius:30px;background:#f5b3d5;color:#39223d;font-weight:bold;font-size:15px;white-space:nowrap;box-shadow:0 0 25px #ff8bc7}
+#finale{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:12vh 25px 0;text-align:center;color:#fff0fa;z-index:8;pointer-events:none;text-shadow:0 0 15px #ff65c7,0 2px 6px #000}
+#finale h1{margin:0;font-size:34px}
+#finale h2{margin:6px 0;font-size:28px;color:#ffc4e7;font-family:cursive}
+#finale p{max-width:420px;line-height:1.6}
+#replay{pointer-events:auto;padding:10px 22px;border:0;border-radius:30px;background:#f5b3d5;color:#39223d;font-weight:bold}
+#memoryPhoto{display:none;max-width:100%;max-height:40vh;border-radius:14px}
+#memoryCard{max-height:100%;overflow:auto}
+#action{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);display:none;z-index:6;padding:12px 22px;border:2px solid #fff;border-radius:30px;background:#ffe4f5;color:#39223d;font-weight:bold;font-size:14px;white-space:nowrap}
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:20;background:linear-gradient(#5b7fc4,#f3a6c8);color:#fff}
+#welcome h1{margin:8px;font-size:34px;font-family:cursive}
+#start{margin-top:14px;padding:14px 28px;border:0;border-radius:30px;background:#fff0fa;color:#39223d;font-weight:bold;font-size:16px}
+#finale h1,#finale h2,#finale p,#replay{opacity:0;transform:translateY(18px);transition:opacity 2s,transform 2s}
+#finale.show h1,#finale.show h2,#finale.show p,#finale.show #replay{opacity:1;transform:none}
+#finale.show h2{transition-delay:1.5s}
+#finale.show p{transition-delay:3s}
+#finale.show #replay{transition-delay:5s}
+@media (max-height:500px){
+ #finale{padding-top:4vh}
+ #finale h1{font-size:26px}
+ #finale h1 br{display:none}
+ #finale h2{font-size:22px}
+ #finale p{margin:6px 0}
+}
+#wishText{position:fixed;top:14%;width:100%;display:none;text-align:center;z-index:7;pointer-events:none;color:#fff;font-size:24px;font-weight:bold;font-family:cursive;text-shadow:0 0 14px #ff65c7,0 2px 6px #000;padding:0 16px}
+#title,#hint{transition:opacity 1.5s}
+#status{top:auto;bottom:162px;text-shadow:0 1px 4px #000}
+@media (max-height:500px){
+ #status{bottom:6px}
+ #action{bottom:34px}
+}
 </style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
 </head>
+
 <body>
-<main class="page">
-  <p class="book-heading">a little book of us ♡</p>
-  <div class="book-stage" id="bookStage">
-    <div class="book-edge" aria-hidden="true"></div>
-  <section class="book-page active" aria-label="Cover page"><div class="scrap cover">
-    <span class="sticker s1">✨</span><span class="sticker s2">♡</span>
-    <p class="kicker">a little sunshine for my favourite person</p>
-    <h1>Happy New Year</h1>
-    <p class="sub">My one and only Idliiii 😘</p>
-    <div class="sunflower-bunch" role="img" aria-label="A cute illustrated bouquet of sunflowers wrapped with a ribbon">
-      <div class="stems"></div>
-      <div class="leaf l1"></div><div class="leaf l2"></div>
-      <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div><div class="flower f5"></div>
-      <div class="wrap"></div><div class="ribbon"></div>
-    </div>
-    <p class="caption">A little bouquet, for my sunshine 🌻</p>
-  </div></section>
 
-  <section class="book-page" aria-label="Our photos"><div class="scrap section">
-    <p class="section-title">Our little memories ♡</p>
-    <div class="photos">
-      <div class="polaroid photo-one">
-        <span class="tape"></span>
-        <img src="photo1.jpg" alt="Our first favourite memory" onerror="this.alt='Add your first photo as photo1.jpg';this.style.objectFit='contain';this.style.padding='18px'">
-      </div>
-      <div class="polaroid photo-two">
-        <span class="tape"></span>
-        <img src="photo2.jpg" alt="Another favourite memory" onerror="this.alt='Add your second photo as photo2.jpg';this.style.objectFit='contain';this.style.padding='18px'">
-        
-      </div>
-      <div class="polaroid photo-three">
-        <span class="tape"></span>
-        <img src="photo3.jpg" alt="One more favourite memory" onerror="this.alt='Add your third photo as photo3.jpg';this.style.objectFit='contain';this.style.padding='18px'">
-        
-      </div>
-    </div>
-    <p class="note">three little moments, one very big place in my heart ✨</p>
-  </div></section>
+<div id="title">
+ Our Little World ♡
+ <div id="subtitle">A little adventure of us...</div>
+</div>
 
-  <section class="book-page" aria-label="Our timeline"><div class="scrap section timeline">
-    <p class="section-title">How it became us ♡</p>
-    <div class="timeline-list">
-      <div class="moment"><h3>Kolkata days 🌆</h3></div>
-      <div class="moment"><h3>One little sunflower 🌻</h3><p>Then one random day, a sunflower appeared in front of my eyes… and I texted her.</p></div>
-      <div class="moment"><h3>My happiest days ❤️</h3><p>Those happy Kolkata days became the happiest days of my year. And I found my favourite person.</p></div>
-    </div>
-    <div class="video-memory">
-      <video controls playsinline preload="metadata">
-        <source src="kolkata-memories.mp4" type="video/mp4">
-        Your browser does not support this video.
-      </video>
-      <p class="video-caption">My happiest Kolkata days… 🎞️❤️</p>
-      <p class="video-subcaption">a little memory I wish I could relive with you</p>
-    </div>
-  </div></section>
+<div id="status">Explore our little world together ♡</div>
 
-  <section class="book-page" aria-label="Secret note"><div class="scrap section envelope-area">
-    <p class="section-title">Psst… a tiny surprise 💌</p>
-    <p class="envelope-intro">There’s one more little thing I want you to read.</p>
-    <button class="envelope-button" id="loveEnvelope" type="button" aria-expanded="false" aria-controls="secretNote">
-      <span class="envelope" aria-hidden="true"><span class="envelope-heart">♡</span></span>
-      <span class="envelope-hint">Tap the envelope to open it</span>
-    </button>
-    <div class="hidden-note" id="secretNote" role="status">
-      If I could choose one person to make memories with in every year ahead, I would still choose you. Every single time. ❤️
-      <br><span style="font-size:19px">Your favourite troublemaker 😘</span>
-    </div>
-  </div></section>
+<div id="joy"><div id="knob"></div></div>
+<div id="hint">LEFT: MOVE ♡<br>RIGHT: LOOK AROUND</div>
 
-  <section class="book-page" aria-label="The New Year letter"><div class="scrap section letter">
-    <h2>A letter for you 💌</h2>
-    <p class="salutation">My one and only Idliiii,</p>
-    <p>Happy New Year <strong>My one and only Idliiii</strong>😘😘😘🥰🥰</p>
-    <p>You know, the beginning of the year 2026 was not that great for me. But the year was going ok.....Since I decided to come to Kolkata for my courses. Those Kolkata days were the happy days of my year. And suddenly, I dont know from where, A <strong>Sunflower</strong> came in front of my eyes.....</p>
-    <p>And im so happy i texted you that day and tried to start a conversation with you😘😘😘. So from that day my Happy Kolkata days became my <strong>Happiest days of my Year.🕺🏻💃🏻</strong></p>
-    <p>So while leaving this year back i want one thing I want to keep with me for my entire life thats <strong>You and the Bond we share</strong>❤️🥰😘, of course there are other things that i want to keep with me for the next year. But above everything I wish that I can celebrate all the coming New year with you by my side.🫂🫂 Thats a true wish coming straight from the bottom of my heart ❤️.</p>
-    <p>To be honest i hadn't really realised how much i love you or how deeply i have fallen for....but that one random day when u asked that question and that was the day i really realised that i have fallen deeply for my girl🫂🫂</p>
-    <p>So now my lovely partner you made this year beautiful for me. I wish to be with u in every ups and downs, sadness and happiness no matter what, I wish to be with you🥰😘</p>
-    <p><strong>I Love You sooo much my Idliiii❤️😘😘😘🥰</strong><br><strong>Happy New Year babyyy🫂🫂🫂</strong><br>I'm so Happy and grateful to start a new year with you🫂🫂</p>
-    <p class="signature">Always yours, Hehe ❤️</p>
-  </div></section>
+<div id="memoryPopup">
+ <div id="memoryCard">
+  <div style="font-size:38px">♡</div>
+  <h2 id="memoryTitle">Our Memories</h2>
+  <img id="memoryPhoto" alt="">
+  <p id="memoryText"></p>
+  <button id="closeMemory">Close ♡</button>
+ </div>
+</div>
 
-  <section class="book-page" aria-label="A final wish">
-    <div class="scrap closing-page">
-      <div style="font-size:48px;margin-bottom:12px">🌻💌🌻</div>
-      <p class="kicker">and this is only the beginning…</p>
-      <div class="end-stamp">One more year with you ❤️<small>and many, many more to come</small></div>
-      <p class="footer">to more memories, more laughter & more us ♡</p>
-      <p class="tiny">made with love, just for you 🌻</p>
-    </div>
-  </section>
-  </div>
-  <nav class="book-controls" aria-label="Scrapbook page controls">
-    <button class="turn-btn" id="prevPage" type="button" disabled>← Previous</button>
-    <span class="page-count" id="pageCount" aria-live="polite">1 / 6</span>
-    <button class="turn-btn" id="nextPage" type="button">Next →</button>
-  </nav>
-  <p class="book-hint">tap Next or swipe to turn the pages ♡</p>
-</main>
-<script>
-  const pages = Array.from(document.querySelectorAll('.book-page'));
-  const prevButton = document.getElementById('prevPage');
-  const nextButton = document.getElementById('nextPage');
-  const pageCount = document.getElementById('pageCount');
-  const bookStage = document.getElementById('bookStage');
-  let currentPage = 0;
-  let isTurning = false;
+<div id="welcome">
+ <div style="font-size:48px">♡</div>
+ <h1 id="welcomeName"></h1>
+ <div>I made a little world just for us.</div>
+ <button id="start">Start our adventure ♡</button>
+</div>
+<button id="action"></button>
+<div id="wishText"></div>
+<button id="surprise">Our New Year surprise ♡</button>
+<div id="finale">
+ <h1>HAPPY<br>NEW YEAR</h1>
+ <h2 id="finaleName"></h2>
+ <p id="finaleText"></p>
+ <button id="replay">Now, let's cut our cake ♡</button>
+</div>
 
-  function updateControls() {
-    prevButton.disabled = currentPage === 0;
-    nextButton.disabled = currentPage === pages.length - 1;
-    pageCount.textContent = `${currentPage + 1} / ${pages.length}`;
+<script type="module">
+import * as THREE from 'three';
+
+// =============================
+// EDIT ONLY THIS PART ♡
+// =============================
+const CONFIG={
+ herName:"IDLII",
+ newYearMessage:"Here's to more little adventures together.",
+ // put these photo files in the same folder as index.html
+ photos:["photo1.jpg","photo2.jpg","photo3.jpg"]
+};
+
+// =============================
+// BASIC SETUP
+// =============================
+
+const scene = new THREE.Scene();
+
+const gardenSky = new THREE.Color(0x87ceeb);
+const sunsetSky = new THREE.Color(0xf7b980);
+
+scene.background = gardenSky.clone();
+scene.fog = new THREE.Fog(0x87ceeb,45,210);
+
+const camera = new THREE.PerspectiveCamera(
+ 55,innerWidth/innerHeight,.1,250
+);
+
+const renderer = new THREE.WebGLRenderer({
+ antialias:true
+});
+
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const hemi=new THREE.HemisphereLight(0xffffff,0x5f7355,2.2);
+scene.add(hemi);
+
+const sunlight=new THREE.DirectionalLight(0xffdfd1,2);
+sunlight.position.set(-8,15,10);
+scene.add(sunlight);
+
+// Soft white clouds
+const cloudMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,fog:false});
+const clouds=[];
+for(let i=0;i<14;i++){
+ const cloud=new THREE.Group();
+ for(const [cx,cy,r] of [[0,0,3],[2.8,-.4,2.2],[-2.8,-.5,2],[1,1.1,2]]){
+  const puff=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),cloudMat);
+  puff.position.set(cx,cy,0);
+  puff.scale.y=.6;
+  cloud.add(puff);
+ }
+ cloud.position.set(-70+Math.random()*140,20+Math.random()*14,20-i*15);
+ scene.add(cloud);
+ clouds.push(cloud);
+}
+
+// Materials
+function mat(color){
+ return new THREE.MeshStandardMaterial({
+  color:color,
+  roughness:.85
+ });
+}
+
+const grass=mat(0x526e5d);
+const pink=mat(0xf4aacb);
+const palePink=mat(0xffc5dc);
+const dark=mat(0x211a29);
+const skin=mat(0xe9ad88);
+const white=mat(0xffeee7);
+const green=mat(0x719d70);
+const black=mat(0x24202a);
+const beige=mat(0xe8d2b6);
+const wood=mat(0x795044);
+
+// Helpers
+function sphere(parent,x,y,z,sx,sy,sz,material){
+ const m=new THREE.Mesh(
+  new THREE.SphereGeometry(1,20,16),
+  material
+ );
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ parent.add(m);
+ return m;
+}
+
+function box(parent,x,y,z,sx,sy,sz,material){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(sx,sy,sz),
+  material
+ );
+ m.position.set(x,y,z);
+ parent.add(m);
+ return m;
+}
+
+// =============================
+// GROUND AND PATH
+// =============================
+
+// Extended grass ground
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(120,200),
+ grass
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.set(0,-.08,-40);
+scene.add(ground);
+
+// Original garden path
+const path=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.5,100),
+ mat(0xb99ab0)
+);
+path.rotation.x=-Math.PI/2;
+path.position.set(0,.01,-15);
+scene.add(path);
+
+// Stone tiles
+for(let z=12;z>-55;z-=1.4){
+ for(let x=-1.85;x<=1.85;x+=1.25){
+  box(
+   scene,x,.05,z,1.17,.05,1.18,
+   mat(0xc9aabd)
+  );
+ }
+}
+
+// Path leading from the garden towards the beach
+const beachPath=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.5,70),
+ mat(0xc8a58e)
+);
+beachPath.rotation.x=-Math.PI/2;
+beachPath.position.set(0,.015,-88);
+scene.add(beachPath);
+
+// Small stepping stones on the beach path
+for(let z=-54;z>-119;z-=2.2){
+ for(const x of [-1.25,0,1.25]){
+  const stone=box(
+   scene,x,.045,z,1.05,.06,1.1,
+   mat(0xd8b9a8)
+  );
+  stone.rotation.y=(Math.random()-.5)*.12;
+ }
+}
+
+// =============================
+// CHARACTERS
+// =============================
+
+function makeGirl(){
+ const root=new THREE.Group();
+ const body=new THREE.Group();
+ root.add(body);
+
+ // Legs
+ for(const x of [-.18,.18]){
+  box(body,x,.38,0,.19,.55,.23,green);
+  sphere(body,x,.12,.08,.17,.12,.28,white);
+ }
+
+ // Green jumpsuit
+ box(body,0,.95,0,.65,.85,.38,green);
+ box(body,0,1.28,.19,.48,.15,.06,green);
+
+ // Arms
+ for(const x of [-.42,.42]){
+  sphere(body,x,.95,0,.14,.38,.15,green);
+  sphere(body,x,.65,.02,.13,.13,.13,skin);
+ }
+
+ sphere(body,0,1.52,0,.16,.2,.16,skin);
+ sphere(body,0,2.02,0,.53,.59,.46,skin);
+
+ // Long hair
+ sphere(body,0,2.35,-.08,.56,.36,.5,dark);
+ sphere(body,-.46,1.95,-.12,.19,.62,.3,dark);
+ sphere(body,.46,1.95,-.12,.19,.62,.3,dark);
+ sphere(body,0,1.85,-.4,.48,.62,.16,dark);
+
+ // Fringe
+ for(let i=-2;i<=2;i++){
+  sphere(body,i*.16,2.36,.28,.18,.22,.19,dark);
+ }
+
+ // Eyes
+ for(const x of [-.2,.2]){
+  sphere(body,x,2.04,.414,.105,.13,.055,white);
+  sphere(body,x,2.04,.46,.065,.09,.04,dark);
+  sphere(body,x+.02,2.08,.49,.025,.03,.015,white);
+  sphere(body,x*.9,1.86,.43,.07,.035,.02,pink);
+ }
+
+ sphere(body,0,1.96,.47,.045,.045,.035,skin);
+ sphere(body,0,1.83,.45,.09,.025,.025,mat(0xa94f64));
+
+ // Hair bows
+ sphere(body,.34,2.56,-.05,.12,.08,.06,pink);
+ sphere(body,.48,2.56,-.05,.12,.08,.06,pink);
+
+ return root;
+}
+
+function makeBoy(){
+ const root=new THREE.Group();
+ const body=new THREE.Group();
+ root.add(body);
+
+ // Legs
+ for(const x of [-.18,.18]){
+  box(body,x,.38,0,.2,.58,.23,beige);
+  sphere(body,x,.12,.08,.18,.12,.29,white);
+ }
+
+ // Black shirt
+ box(body,0,.96,0,.67,.83,.4,black);
+
+ // Arms
+ for(const x of [-.43,.43]){
+  sphere(body,x,.95,0,.14,.38,.15,black);
+  sphere(body,x,.65,.02,.13,.13,.13,skin);
+ }
+
+ sphere(body,0,1.5,0,.16,.2,.16,skin);
+ sphere(body,0,2.02,0,.53,.58,.46,skin);
+
+ // Hair
+ sphere(body,0,2.37,-.06,.57,.35,.5,dark);
+
+ for(let i=-2;i<=2;i++){
+  sphere(body,i*.17,2.38,.27,.19,.2,.19,dark);
+ }
+
+ // Eyes
+ for(const x of [-.2,.2]){
+  sphere(body,x,2.04,.42,.105,.13,.055,white);
+  sphere(body,x,2.04,.46,.065,.09,.04,dark);
+  sphere(body,x+.02,2.08,.49,.025,.03,.015,white);
+ }
+
+ // Nose
+ sphere(body,0,1.95,.46,.04,.04,.03,skin);
+
+ return root;
+}
+
+const girl=makeGirl();
+const boy=makeBoy();
+
+// softer body shapes and more face detail
+const eyeParts=[];
+function cutify(root,isGirl){
+ const body=root.children[0];
+ [...body.children].forEach(m=>{
+  const p=m.position;
+  if(Math.abs(p.y-.38)<.01){
+   m.geometry=new THREE.CapsuleGeometry(.11,.34,6,12);
+  }else if(p.x===0&&p.y>.9&&p.y<1){
+   m.geometry=new THREE.CapsuleGeometry(.31,.26,8,16);
+   m.scale.set(1.08,1,.68);
+  }else if(p.y>1.99&&p.y<2.12&&p.z>.4){
+   m.scale.x*=1.15;
+   m.scale.y*=1.15;
+   eyeParts.push({m,h:m.scale.y});
+  }else if(isGirl&&Math.abs(p.y-1.83)<.01){
+   m.visible=false;
   }
-
-  function turnPage(direction) {
-    if (isTurning) return;
-    const nextIndex = currentPage + direction;
-    if (nextIndex < 0 || nextIndex >= pages.length) return;
-    isTurning = true;
-    const oldPage = pages[currentPage];
-    oldPage.classList.remove('active');
-    oldPage.classList.add(direction > 0 ? 'turn-forward' : 'turn-back');
-    window.setTimeout(() => {
-      oldPage.classList.remove('turn-forward', 'turn-back');
-      pages.forEach((page, index) => page.classList.toggle('active', index === nextIndex));
-      currentPage = nextIndex;
-      pages[currentPage].scrollTop = 0;
-      updateControls();
-      isTurning = false;
-    }, 680);
+ });
+ function arc(x,y,z,r,w,colour,angle,turn){
+  const a=new THREE.Mesh(new THREE.TorusGeometry(r,w,6,16,angle),mat(colour));
+  a.position.set(x,y,z);
+  a.rotation.z=turn;
+  body.add(a);
+ }
+ // smile and eyebrows
+ arc(0,isGirl?1.87:1.88,isGirl?.46:.45,.08,.016,isGirl?0xc2456b:0x8a3b45,2.2,Math.PI+.47);
+ for(const x of [-.2,.2]){
+  arc(x,2.15,.44,.11,.015,0x2a1d22,1.5,.82);
+  sphere(body,x*2.6,1.98,0,.08,.11,.07,skin);
+  if(isGirl){
+   const lash=box(body,x*1.6,2.1,.47,.08,.018,.02,dark);
+   lash.rotation.z=x>0?.6:-.6;
+   sphere(body,x*2.75,1.86,.03,.035,.035,.035,mat(0xffe08a));
   }
+ }
+ // hair shine and outfit details
+ sphere(body,-.16,2.62,.2,.17,.04,.1,mat(isGirl?0x5b4766:0x4b4356));
+ for(const x of [-.11,.11]){
+  const collar=box(body,x,1.33,.26,.2,.07,.03,white);
+  collar.rotation.z=x>0?.5:-.5;
+ }
+ for(const y of [1.14,1,.86]){
+  sphere(body,0,y,.25,.03,.03,.02,isGirl?mat(0xffe08a):white);
+ }
+}
+// extra styling for hair and outfits
+function style(root,isGirl){
+ const body=root.children[0];
+ const shine=mat(0x33232f);
+ function tuft(x,y,z,sx,sy,sz,tilt){
+  const m=sphere(body,x,y,z,sx,sy,sz,shine);
+  m.rotation.z=tilt;
+ }
+ for(const x of [-.2,.2]){
+  sphere(body,x-.035,2.0,.53,.012,.014,.008,white);
+ }
+ if(isGirl){
+  // side-swept fringe, long soft locks and a flower clip
+  tuft(-.2,2.42,.34,.32,.13,.14,.45);
+  tuft(.24,2.45,.32,.24,.11,.13,-.5);
+  for(const d of [-1,1]){
+   tuft(d*.5,1.78,.08,.11,.46,.14,d*.12);
+   tuft(d*.56,1.45,-.02,.12,.2,.14,-d*.35);
+  }
+  for(let i=0;i<5;i++){
+   sphere(body,-.4+Math.cos(i*1.26)*.08,2.47+Math.sin(i*1.26)*.08,.3,.06,.06,.04,pink);
+  }
+  sphere(body,-.4,2.47,.34,.04,.04,.03,mat(0xffe08a));
+  box(body,0,.74,.01,.69,.08,.45,white);
+ }else{
+  // neat swept-up hairstyle
+  tuft(-.14,2.6,.2,.34,.17,.24,.3);
+  tuft(.16,2.66,.14,.33,.18,.24,-.15);
+  tuft(.34,2.52,.18,.2,.13,.2,-.55);
+  for(const d of [-1,1])tuft(d*.48,2.18,.02,.08,.22,.2,0);
+  box(body,0,.72,0,.66,.09,.43,mat(0x6b4a35));
+  box(body,0,.72,.225,.12,.08,.02,mat(0xd9b25f));
+ }
+}
 
-  prevButton.addEventListener('click', () => turnPage(-1));
-  nextButton.addEventListener('click', () => turnPage(1));
+cutify(girl,true);
+cutify(boy,false);
+style(girl,true);
+style(boy,false);
 
-  let touchStartX = 0;
-  bookStage.addEventListener('touchstart', event => {
-    touchStartX = event.changedTouches[0].clientX;
-  }, {passive:true});
-  bookStage.addEventListener('touchend', event => {
-    const deltaX = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(deltaX) > 55) turnPage(deltaX < 0 ? 1 : -1);
-  }, {passive:true});
+scene.add(girl,boy);
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') turnPage(1);
-    if (event.key === 'ArrowLeft') turnPage(-1);
+girl.position.set(0,0,2);
+boy.position.set(-1.2,0,4.1);
+
+// Animation references
+function getLimbs(character,y,x){
+ const body=character.children[0];
+ return body.children.filter(m=>
+  Math.abs(m.position.y-y)<.01 &&
+  Math.abs(Math.abs(m.position.x)-x)<.01
+ );
+}
+
+const girlLegs=getLimbs(girl,.38,.18);
+const girlArms=getLimbs(girl,.95,.42);
+const boyLegs=getLimbs(boy,.38,.18);
+const boyArms=getLimbs(boy,.95,.43);
+
+// =============================
+// GARDEN TREES
+// =============================
+
+// Larger exclusion zone around the gallery
+function insideGallery(x,z){
+ return x>9.5 && x<18.8 && z>-30 && z<-18;
+}
+
+for(let z=3;z>-55;z-=16){
+ for(const x of [-6,6]){
+
+  if(insideGallery(x,z))continue;
+
+  const trunk=new THREE.Mesh(
+   new THREE.CylinderGeometry(.17,.3,3.5,9),
+   mat(0x67483e)
+  );
+
+  trunk.position.set(x,1.7,z);
+  scene.add(trunk);
+
+  const colors=[0xf4a8cb,0xffbfd9,0xe991ba];
+
+  for(let i=0;i<9;i++){
+   const a=Math.random()*Math.PI*2;
+   const r=Math.random()*1.1;
+
+   sphere(
+    scene,
+    x+Math.cos(a)*r,
+    3.3+Math.random()*.8,
+    z+Math.sin(a)*r,
+    .6,.5,.6,
+    mat(colors[i%3])
+   );
+  }
+ }
+}
+
+// Flowers outside the gallery
+for(let i=0;i<140;i++){
+ const x=(Math.random()-.5)*25;
+ const z=8-Math.random()*60;
+
+ if(Math.abs(x)<2.5)continue;
+ if(x>0&&z<-22&&z>-26)continue;
+ if(x<-8.5 && z<-38.5 && z>-47.5)continue;
+ if(insideGallery(x,z))continue;
+
+ sphere(
+  scene,x,.13,z,.12,.12,.12,
+  i%2?pink:white
+ );
+}
+
+// =============================
+// OUTDOOR LANTERNS
+// =============================
+
+for(let z=5;z>-55;z-=5){
+ for(const x of [-3.3,3.3]){
+
+  if(insideGallery(x,z)||(x>0&&z===-25))continue;
+
+  const pole=new THREE.Mesh(
+   new THREE.CylinderGeometry(.07,.1,1.8,10),
+   wood
+  );
+
+  pole.position.set(x,.9,z);
+  scene.add(pole);
+
+  box(scene,x,1.9,z,.55,.12,.55,wood);
+
+  const glass=new THREE.Mesh(
+   new THREE.BoxGeometry(.34,.48,.34),
+   new THREE.MeshStandardMaterial({
+    color:0xffd58e,
+    emissive:0xffa63d,
+    emissiveIntensity:1.5
+   })
+  );
+
+  glass.position.set(x,1.58,z);
+  scene.add(glass);
+
+ }
+}
+
+// =============================
+// BEACH CHAPTER 🌅
+// =============================
+
+// Sandy beach
+const sand=new THREE.Mesh(
+ new THREE.PlaneGeometry(120,85),
+ mat(0xe8bd9b)
+);
+sand.rotation.x=-Math.PI/2;
+sand.position.set(0,-.025,-82.5);
+scene.add(sand);
+
+// Ocean
+const oceanMaterial=new THREE.MeshStandardMaterial({
+ color:0x397f91,
+ roughness:.35,
+ metalness:.05
+});
+
+const ocean=new THREE.Mesh(
+ new THREE.PlaneGeometry(140,90),
+ oceanMaterial
+);
+ocean.rotation.x=-Math.PI/2;
+ocean.position.set(0,-.04,-170);
+scene.add(ocean);
+
+// A lighter shallow-water strip near the shore
+const shallowWater=new THREE.Mesh(
+ new THREE.PlaneGeometry(140,8),
+ new THREE.MeshStandardMaterial({
+  color:0x75b6b4,
+  roughness:.3,
+  transparent:true,
+  opacity:.85
+ })
+);
+shallowWater.rotation.x=-Math.PI/2;
+shallowWater.position.set(0,.005,-128);
+scene.add(shallowWater);
+
+// Sunset sun
+const sunMaterial=new THREE.MeshBasicMaterial({
+ color:0xffd18d,
+ fog:false
+});
+
+const sunsetSun=sphere(
+ scene,0,10,-200,8,8,.7,sunMaterial
+);
+
+// Soft glow around the sun
+const sunGlow=sphere(
+ scene,0,10,-201,12,12,.3,
+ new THREE.MeshBasicMaterial({
+  color:0xffb5a0,
+  transparent:true,
+  opacity:.22,
+  fog:false,
+  depthWrite:false
+ })
+);
+
+// Animated ocean wave bands
+const waveBands=[];
+
+for(let i=0;i<9;i++){
+ const wave=new THREE.Mesh(
+  new THREE.PlaneGeometry(100,.45+Math.random()*.45),
+  new THREE.MeshBasicMaterial({
+   color:i%2?0xd5f1e7:0xffffff,
+   transparent:true,
+   opacity:.25+Math.random()*.18,
+   depthWrite:false
+  })
+ );
+
+ wave.rotation.x=-Math.PI/2;
+ wave.position.set(0,.035,-132-i*5.5);
+ scene.add(wave);
+ waveBands.push(wave);
+}
+
+// Palm trees
+function makePalm(x,z,scale=1){
+
+ const palm=new THREE.Group();
+ palm.position.set(x,0,z);
+ palm.scale.setScalar(scale);
+ scene.add(palm);
+
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.2,.38,6,10),
+  mat(0x8a6045)
+ );
+ trunk.position.y=3;
+ trunk.rotation.z=x>0?-.08:.08;
+ palm.add(trunk);
+
+ const leafMat=mat(0x477c60);
+ const leafMat2=mat(0x66966a);
+
+ for(let i=0;i<8;i++){
+  const a=i/8*Math.PI*2;
+
+  const leaf=sphere(
+   palm,
+   Math.cos(a)*1.65,
+   6.1-Math.abs(Math.sin(a))*.35,
+   Math.sin(a)*1.65,
+   1.35,.13,.35,
+   i%2?leafMat:leafMat2
+  );
+
+  leaf.rotation.y=-a;
+  leaf.rotation.z=-.28;
+ }
+
+ sphere(palm,0,6.1,0,.45,.35,.45,mat(0x6b8d55));
+}
+
+makePalm(-15,-76,1.15);
+makePalm(15,-79,1.15);
+makePalm(-19,-101,.9);
+makePalm(19,-104,.9);
+
+// Beach flowers and shells
+const shellMat=mat(0xffe5d0);
+const beachFlowerMat=mat(0xffd5df);
+
+for(let i=0;i<65;i++){
+ const x=(Math.random()-.5)*45;
+ const z=-55-Math.random()*58;
+
+ if(Math.abs(x)<3)continue;
+
+ if(i%3===0){
+  sphere(
+   scene,x,.09,z,.17,.07,.12,shellMat
+  );
+ }else{
+  sphere(
+   scene,x,.12,z,.09,.1,.09,beachFlowerMat
+  );
+ }
+}
+
+// A few romantic beach lanterns
+for(const x of [-8,8]){
+ for(const z of [-72,-91,-108]){
+
+  const pole=new THREE.Mesh(
+   new THREE.CylinderGeometry(.06,.09,1.6,8),
+   wood
+  );
+
+  pole.position.set(x,.8,z);
+  scene.add(pole);
+
+  box(scene,x,1.65,z,.4,.1,.4,wood);
+
+  const glow=new THREE.Mesh(
+   new THREE.SphereGeometry(.19,12,12),
+   new THREE.MeshStandardMaterial({
+    color:0xffd99a,
+    emissive:0xffa94d,
+    emissiveIntensity:2
+   })
+  );
+
+  glow.position.set(x,1.4,z);
+  scene.add(glow);
+
+ }
+}
+
+// Little wooden sign at the beach entrance
+const beachSign= new THREE.Group();
+beachSign.position.set(4,0,-62);
+
+const signPost=new THREE.Mesh(
+ new THREE.CylinderGeometry(.09,.12,2.5,8),
+ wood
+);
+signPost.position.y=1.25;
+beachSign.add(signPost);
+
+box(beachSign,0,2.25,0,2.5,.8,.18,wood);
+
+const beachTextCanvas=document.createElement('canvas');
+beachTextCanvas.width=700;
+beachTextCanvas.height=220;
+
+const beachTextCtx=beachTextCanvas.getContext('2d');
+beachTextCtx.clearRect(0,0,700,220);
+beachTextCtx.fillStyle='#fff0dc';
+beachTextCtx.font='bold 75px cursive';
+beachTextCtx.textAlign='center';
+beachTextCtx.fillText('Our Sunset ♡',350,135);
+
+const beachTextTexture=new THREE.CanvasTexture(beachTextCanvas);
+
+const beachText=new THREE.Mesh(
+ new THREE.PlaneGeometry(2.35,.72),
+ new THREE.MeshBasicMaterial({
+  map:beachTextTexture,
+  transparent:true
+ })
+);
+beachText.position.set(0,2.25,.105);
+beachSign.add(beachText);
+
+// =============================
+// HEART ENTRANCE
+// =============================
+
+const archWhite=mat(0xfff4ee),archLeaf=mat(0x5f9a5a);
+const blooms=[0xff8fb8,0xffc1d9,0xffffff,0xd9b3ff,0xffd9a0].map(mat);
+for(const x of [-2.9,2.9]){
+ box(scene,x,.2,-12,.8,.4,.8,archWhite);
+ box(scene,x,1.7,-12,.3,3,.3,archWhite);
+}
+for(const z of [-11.75,-12.25]){
+ const curve=new THREE.Mesh(new THREE.TorusGeometry(2.9,.1,8,48,Math.PI),archWhite);
+ curve.position.set(0,3.1,z);
+ scene.add(curve);
+}
+// flowers and leaves climbing up and over
+function bloom(x,y,i){
+ sphere(scene,x+(i%3-1)*.14,y,-12+(i%2?.3:-.3),.22,.22,.18,blooms[i%5]);
+ sphere(scene,x-(i%2?.2:-.2),y-.14,-12+(i%2?.18:-.18),.24,.1,.16,archLeaf);
+}
+for(let i=0;i<=34;i++){
+ const a=i/34*Math.PI;
+ bloom(Math.cos(a)*2.9,3.1+Math.sin(a)*2.9,i);
+}
+for(let i=0;i<9;i++){
+ for(const x of [-2.9,2.9])bloom(x,.6+i*.3,i+(x>0?2:0));
+}
+// hanging fairy lights
+for(let i=1;i<12;i++){
+ const a=i/12*Math.PI;
+ const x=Math.cos(a)*2.7,top=3.1+Math.sin(a)*2.7,drop=.35+(i%3)*.25;
+ box(scene,x,top-drop/2,-12,.015,drop,.015,archWhite);
+ sphere(scene,x,top-drop,-12,.09,.12,.09,
+  new THREE.MeshBasicMaterial({color:0xffe3a1}));
+}
+
+const heartPoints=[];
+
+for(let i=0;i<=100;i++){
+ const t=i/100*Math.PI*2;
+
+ const x=16*Math.pow(Math.sin(t),3)/17;
+ const y=(13*Math.cos(t)-5*Math.cos(2*t)
+ -2*Math.cos(3*t)-Math.cos(4*t))/17;
+
+ heartPoints.push(new THREE.Vector3(
+  x*1.1,4.8+y*1.1,-11.8
+ ));
+}
+
+const heartCurve=new THREE.CatmullRomCurve3(
+ heartPoints,true
+);
+
+const heart=new THREE.Mesh(
+ new THREE.TubeGeometry(heartCurve,100,.055,8,true),
+ new THREE.MeshStandardMaterial({
+  color:0xff8fc9,
+  emissive:0xff4ba8,
+  emissiveIntensity:2
+ })
+);
+
+heart.scale.setScalar(.55);
+heart.position.set(0,3.9,-5.5);
+scene.add(heart);
+
+// =============================
+// MEMORY GALLERY
+// =============================
+
+// the whole gallery sits beside the path and faces it
+const galleryBase=new THREE.Group();
+galleryBase.position.set(14,0,-24);
+galleryBase.rotation.y=-Math.PI/2;
+scene.add(galleryBase);
+const gallery=new THREE.Group();
+gallery.position.set(-5.5,0,24);
+galleryBase.add(gallery);
+const blush=mat(0xf6b7cf);
+
+// side path and little entrance
+box(scene,6,.06,-24,8,.08,3,mat(0xf0cfdc));
+for(const z of [-25.8,-22.2]){
+ box(scene,6.8,1.6,z,.25,3.2,.25,white);
+ for(let i=0;i<3;i++){
+  sphere(scene,6.8+(i-1)*.45,3.5+(i===1?.45:0),z,.35,.45,.35,mat([0xff8fb8,0xffd1e3,0xc9a7ff][i]));
+ }
+}
+box(scene,6.8,3.2,-24,.2,.2,3.8,white);
+const entryHeart=new THREE.Mesh(heart.geometry,heart.material);
+entryHeart.scale.setScalar(.5);
+entryHeart.rotation.y=-Math.PI/2;
+entryHeart.position.set(6.8-11.8*.5,1.6,-24);
+scene.add(entryHeart);
+
+// Gallery platform
+box(gallery,5.5,.08,-24,10,.2,8,mat(0xf7c9dd));
+
+// Wooden back wall
+box(gallery,5.5,2.6,-28,10,5,.3,blush);
+
+// Side walls
+box(gallery,.55,2.5,-24,.25,5,8,blush);
+box(gallery,10.45,2.5,-24,.25,5,8,blush);
+
+// Roof
+const roof=new THREE.Group();
+gallery.add(roof);
+const roofMat=mat(0xd96a9b);
+for(const d of [-1,1]){
+ const slope=box(roof,5.5+d*2.7,5.95,-24,5.9,.25,8.8,roofMat);
+ slope.rotation.z=-d*.3;
+}
+const roofHeart=new THREE.Mesh(heart.geometry,heart.material);
+roofHeart.scale.setScalar(.55);
+roofHeart.position.set(5.5,3.6,-19.5+11.8*.55);
+roof.add(roofHeart);
+
+// white trim, pillars and scalloped awning
+for(const x of [.55,10.45]){
+ box(gallery,x,2.5,-20,.45,5,.45,white);
+ sphere(gallery,x,5.25,-20,.4,.4,.4,pink);
+}
+for(let i=0;i<14;i++){
+ sphere(roof,.9+i*.7,5.05,-19.7,.38,.34,.18,i%2?white:pink);
+}
+
+// flower pots and a soft rug
+for(const x of [1.6,9.4]){
+ for(const z of [-20.6,-27]){
+  box(gallery,x,.45,z,.7,.55,.7,white);
+  sphere(gallery,x,.95,z,.5,.4,.5,green);
+  for(let i=0;i<5;i++){
+   sphere(gallery,x+Math.cos(i*1.26)*.3,1.2,z+Math.sin(i*1.26)*.3,.14,.14,.14,i%2?pink:palePink);
+  }
+ }
+}
+sphere(gallery,5.5,.2,-24,2.6,.03,1.8,mat(0xfff0f6));
+sphere(gallery,5.5,.22,-24,1.8,.03,1.2,pink);
+
+// Two soft lights instead of dozens (much faster on phones)
+for(const [x,z] of [[13,-24],[0,-12]]){
+ const lamp=new THREE.PointLight(0xffbb79,12,12);
+ lamp.position.set(x,3.8,z);
+ scene.add(lamp);
+}
+
+// Gallery fairy lights
+for(let i=0;i<25;i++){
+ const x=1.3+i*.35;
+ const y=4.65+Math.sin(i/24*Math.PI)*.25;
+
+ sphere(gallery,x,y,-27.78,.07,.09,.07,new THREE.MeshBasicMaterial({color:0xffd28b}));
+}
+
+// Gallery sign
+const signCanvas=document.createElement('canvas');
+signCanvas.width=800;
+signCanvas.height=180;
+
+const signCtx=signCanvas.getContext('2d');
+signCtx.fillStyle='#fff0e9';
+signCtx.font='bold 75px cursive';
+signCtx.textAlign='center';
+signCtx.fillText('Our Memories ♡',400,115);
+
+const signTexture=new THREE.CanvasTexture(signCanvas);
+
+const sign=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.5,1),
+ new THREE.MeshBasicMaterial({
+  map:signTexture,
+  transparent:true
+ })
+);
+
+sign.position.set(5.5,4.55,-27.78);
+gallery.add(sign);
+
+// Temporary memory pictures
+function makeMemoryTexture(number){
+ const canvas=document.createElement('canvas');
+ canvas.width=512;
+ canvas.height=400;
+
+ const ctx=canvas.getContext('2d');
+
+ const gradient=ctx.createLinearGradient(0,0,512,400);
+ gradient.addColorStop(0,'#f4b6d3');
+ gradient.addColorStop(1,'#a68ac7');
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,512,400);
+
+ ctx.font='110px serif';
+ ctx.textAlign='center';
+ ctx.fillStyle='#fff0fa';
+ ctx.fillText('♡',256,190);
+
+ ctx.font='bold 34px sans-serif';
+ ctx.fillText('Our Memory '+number,256,280);
+
+ ctx.font='28px serif';
+ ctx.fillText('Forever together',256,335);
+
+ return new THREE.CanvasTexture(canvas);
+}
+
+const memories=[
+ {
+  title:'Our Beginning ♡',
+  text:'Every beautiful story has a beginning. And I am so happy ours began.'
+ },
+ {
+  title:'My Favourite Person ♡',
+  text:'Your smile, your silly talks and all the little moments with you mean so much to me.'
+ },
+ {
+  title:'Our Happiest Days ♡',
+  text:'No matter where life takes us, I want to keep making beautiful memories with you.'
+ }
+];
+
+const memoryTargets=[];
+const loadedPhotos=[];
+
+// show your photo if the file exists, otherwise keep the placeholder
+function loadPhoto(i,picture){
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement('canvas');
+  c.width=680;c.height=600;
+  const k=Math.max(c.width/img.width,c.height/img.height);
+  c.getContext('2d').drawImage(img,
+   (c.width-img.width*k)/2,(c.height-img.height*k)/2,
+   img.width*k,img.height*k);
+  const t=new THREE.CanvasTexture(c);
+  t.colorSpace=THREE.SRGBColorSpace;
+  picture.material.map=t;
+  picture.material.needsUpdate=true;
+  loadedPhotos[i]=img.src;
+ };
+ img.src=CONFIG.photos[i];
+}
+
+for(let i=0;i<3;i++){
+
+ const x=2.8+i*2.7;
+ const frame=new THREE.Group();
+
+ frame.position.set(x,2.7,-27.78);
+ gallery.add(frame);
+
+ // Frame border
+ box(frame,0,0,0,2,1.8,.18,mat(0x53352f));
+
+ // Picture
+ const picture=new THREE.Mesh(
+  new THREE.PlaneGeometry(1.7,1.5),
+  new THREE.MeshBasicMaterial({
+   map:makeMemoryTexture(i+1)
+  })
+ );
+
+ picture.position.z=.105;
+ frame.add(picture);
+
+ // Gold corners
+ for(const px of [-.83,.83]){
+  for(const py of [-.73,.73]){
+   sphere(frame,px,py,.13,.07,.07,.04,mat(0xffd58b));
+  }
+ }
+
+ memoryTargets.push(picture);
+ loadPhoto(i,picture);
+}
+
+// =============================
+// COSY ROOM
+// =============================
+const frontWall=new THREE.Group();
+gallery.add(frontWall);
+const trim=mat(0xfff4ee),woodTrim=mat(0x8a5a48);
+const glass=new THREE.MeshBasicMaterial({color:0xffe3a8});
+// front wall with a doorway in the middle
+for(const [cx,w] of [[2.175,3.25],[8.825,3.25]]){
+ box(frontWall,cx,2.5,-20,w,5,.25,blush);
+ // window
+ box(frontWall,cx,2.5,-20,1.7,1.7,.32,trim);
+ box(frontWall,cx,2.5,-20,1.45,1.45,.36,glass);
+ box(frontWall,cx,2.5,-20,.08,1.45,.4,trim);
+ box(frontWall,cx,2.5,-20,1.45,.08,.4,trim);
+ box(frontWall,cx,1.55,-19.8,1.9,.22,.35,woodTrim);
+ for(let k=0;k<6;k++){
+  sphere(frontWall,cx-.75+k*.3,1.75,-19.75,.14,.14,.14,k%2?pink:white);
+ }
+}
+box(frontWall,5.5,4.3,-20,3.4,1.4,.25,blush);
+for(const x of [3.8,7.2])box(frontWall,x,1.8,-20,.18,3.6,.36,trim);
+box(frontWall,5.5,3.6,-20,3.6,.18,.36,trim);
+const doorSign=new THREE.Mesh(new THREE.PlaneGeometry(3,.68),
+ new THREE.MeshBasicMaterial({map:signTexture,transparent:true}));
+doorSign.position.set(5.5,4.3,-19.85);
+frontWall.add(doorSign);
+
+// wooden floor
+for(let k=0;k<12;k++){
+ box(gallery,.95+k*.83,.19,-24,.8,.03,7.8,mat(k%2?0xc08a66:0xb07a58));
+}
+// soft rug on top of the floor
+sphere(gallery,5.5,.21,-24,2.6,.03,1.8,mat(0xfff0f6));
+sphere(gallery,5.5,.23,-24,1.8,.03,1.2,pink);
+
+// side walls: skirting, small heart frames and curtains
+for(const [x,d] of [[.72,1],[10.28,-1]]){
+ box(gallery,x,.45,-24,.08,.55,7.8,trim);
+ for(const z of [-26,-24,-22]){
+  box(gallery,x,3,z,.08,1.2,1,woodTrim);
+  box(gallery,x+d*.05,3,z,.04,1,.8,trim);
+  sphere(gallery,x+d*.09,3,z,.04,.22,.22,pink);
+ }
+ for(const z of [-27.4,-20.6]){
+  box(gallery,x+d*.1,2.7,z,.15,4.4,.55,mat(0xd96a9b));
+ }
+}
+// a little sofa with cushions
+const sofa=mat(0x9b7bc4);
+box(gallery,1.35,.55,-24,1,.5,2.8,sofa);
+box(gallery,.95,1.15,-24,.3,1,2.8,sofa);
+for(const z of [-25.5,-22.5])box(gallery,1.35,.8,z,1.05,.7,.25,sofa);
+sphere(gallery,1.35,1.05,-24.7,.2,.3,.38,pink);
+sphere(gallery,1.35,1.05,-23.3,.2,.3,.38,white);
+// side table with a warm lamp
+box(gallery,9.6,.55,-24,.8,.7,.9,woodTrim);
+box(gallery,9.6,1.15,-24,.08,.5,.08,trim);
+sphere(gallery,9.6,1.55,-24,.38,.3,.38,glass);
+// hanging ceiling light
+box(gallery,5.5,4.9,-24,.04,.8,.04,trim);
+sphere(gallery,5.5,4.45,-24,.35,.3,.35,glass);
+
+// =============================
+// INTERACTIVE PICTURES
+// =============================
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+let cameraPointerId=null;
+let pointerStartX=0;
+let pointerStartY=0;
+let pointerMoved=false;
+
+let cameraYaw=0;
+let cameraPitch=.60;
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+
+ if(cameraPointerId===null){
+
+  cameraPointerId=e.pointerId;
+  pointerStartX=e.clientX;
+  pointerStartY=e.clientY;
+  pointerMoved=false;
+
+  renderer.domElement.setPointerCapture(e.pointerId);
+ }
+});
+
+renderer.domElement.addEventListener('pointermove',e=>{
+
+ if(e.pointerId!==cameraPointerId)return;
+
+ const dx=e.clientX-pointerStartX;
+ const dy=e.clientY-pointerStartY;
+
+ if(Math.abs(dx)>3||Math.abs(dy)>3){
+  pointerMoved=true;
+ }
+
+ cameraYaw-=dx*.006;
+ cameraPitch+=dy*.004;
+
+ cameraPitch=THREE.MathUtils.clamp(
+  cameraPitch,.18,1.12
+ );
+
+ pointerStartX=e.clientX;
+ pointerStartY=e.clientY;
+});
+
+renderer.domElement.addEventListener('pointerup',e=>{
+
+ if(e.pointerId!==cameraPointerId)return;
+
+ if(!pointerMoved){
+
+  const rect=renderer.domElement.getBoundingClientRect();
+
+  pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+  raycaster.setFromCamera(pointer,camera);
+
+  const hits=raycaster.intersectObjects(memoryTargets);
+
+  if(hits.length){
+   const index=memoryTargets.indexOf(hits[0].object);
+
+   document.getElementById('memoryTitle').textContent=
+    memories[index].title;
+
+   document.getElementById('memoryText').textContent=
+    memories[index].text;
+
+   const photo=document.getElementById('memoryPhoto');
+   photo.style.display=loadedPhotos[index]?'inline':'none';
+   if(loadedPhotos[index])photo.src=loadedPhotos[index];
+
+   document.getElementById('memoryPopup').style.display='flex';
+  }
+ }
+
+ cameraPointerId=null;
+});
+
+renderer.domElement.addEventListener('pointercancel',()=>{
+ cameraPointerId=null;
+});
+
+// Close memory popup
+document.getElementById('closeMemory').addEventListener('click',()=>{
+ document.getElementById('memoryPopup').style.display='none';
+});
+
+// =============================
+// JOYSTICK
+// =============================
+
+const joy=document.getElementById('joy');
+const knob=document.getElementById('knob');
+
+let inputX=0,inputY=0,active=false;
+
+function moveJoy(e){
+ const r=joy.getBoundingClientRect();
+
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+
+ const max=36;
+ const len=Math.hypot(x,y);
+
+ if(len>max){
+  x=x/len*max;
+  y=y/len*max;
+ }
+
+ inputX=x/max;
+ inputY=y/max;
+
+ knob.style.transform=`translate(${x}px,${y}px)`;
+}
+
+joy.addEventListener('pointerdown',e=>{
+ active=true;
+ joy.setPointerCapture(e.pointerId);
+ moveJoy(e);
+});
+
+joy.addEventListener('pointermove',e=>{
+ if(active)moveJoy(e);
+});
+
+function stopJoy(){
+ active=false;
+ inputX=0;
+ inputY=0;
+ knob.style.transform='translate(0,0)';
+}
+
+joy.addEventListener('pointerup',stopJoy);
+joy.addEventListener('pointercancel',stopJoy);
+
+// =============================
+// LAPTOP KEYBOARD (arrows or WASD)
+// =============================
+const keys=new Set();
+const moveKeys=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'];
+function useKeys(){
+ const held=(a,b)=>keys.has(a)||keys.has(b)?1:0;
+ inputX=held('ArrowRight','KeyD')-held('ArrowLeft','KeyA');
+ inputY=held('ArrowDown','KeyS')-held('ArrowUp','KeyW');
+ active=keys.size>0;
+}
+addEventListener('keydown',e=>{
+ if(!moveKeys.includes(e.code))return;
+ e.preventDefault();
+ keys.add(e.code);
+ useKeys();
+});
+addEventListener('keyup',e=>{
+ if(keys.delete(e.code))useKeys();
+});
+addEventListener('blur',()=>{keys.clear();stopJoy();});
+
+// show laptop instructions when there is a mouse
+if(window.matchMedia('(pointer:fine)').matches){
+ document.getElementById('hint').innerHTML='ARROWS / WASD: MOVE ♡<br>DRAG MOUSE: LOOK AROUND';
+}
+
+// =============================
+// NEW YEAR FINALE
+// =============================
+let finale=false;
+let party=false;
+let sideAngle=0;
+const lookPoint=new THREE.Vector3(0,1.15,2);
+let galleryTurned=false;
+let nextFirework=0;
+const fireworks=[];
+const nightSky=new THREE.Color(0x141033);
+
+document.getElementById('finaleName').textContent='my love, '+CONFIG.herName+' \u2661';
+document.getElementById('finaleText').textContent=CONFIG.newYearMessage;
+
+let sitTime=0,showTime=0;
+function setFinale(on){
+ finale=on;
+ showTime=0;
+ document.getElementById('action').style.display='none';
+ stopJoy();
+ for(const id of ['joy','hint','title','status']){
+  document.getElementById(id).style.display=on?'none':'';
+ }
+ document.getElementById('surprise').style.display='none';
+ document.getElementById('finale').style.display='none';
+ document.getElementById('finale').className='';
+ if(!on){sitTime=0;}
+}
+document.getElementById('surprise').addEventListener('click',()=>setFinale(true));
+document.getElementById('replay').addEventListener('click',()=>{
+ setFinale(false);
+ party=true;
+ activity=null;
+ girl.position.set(-6,0,-110.5);
+ boy.position.set(-7.2,0,-109.7);
+});
+
+const sparkCanvas=document.createElement('canvas');
+sparkCanvas.width=sparkCanvas.height=64;
+const sparkCtx=sparkCanvas.getContext('2d');
+const sparkGlow=sparkCtx.createRadialGradient(32,32,0,32,32,32);
+sparkGlow.addColorStop(0,'rgba(255,255,255,1)');
+sparkGlow.addColorStop(.25,'rgba(255,255,255,.9)');
+sparkGlow.addColorStop(1,'rgba(255,255,255,0)');
+sparkCtx.fillStyle=sparkGlow;
+sparkCtx.fillRect(0,0,64,64);
+const sparkTexture=new THREE.CanvasTexture(sparkCanvas);
+const fireColors=[0xff5fae,0xffc94d,0x6fd8ff,0xb98cff,0x7dffa8,0xff6b5a,0xffffff];
+
+// every spark has a glowing head and a short light trail
+function addBurst(origin,vel,color,life,gravity,drag){
+ const count=vel.length;
+ const head=new THREE.BufferGeometry();
+ head.setAttribute('position',new THREE.BufferAttribute(new Float32Array(count*3),3));
+ const tail=new THREE.BufferGeometry();
+ tail.setAttribute('position',new THREE.BufferAttribute(new Float32Array(count*6),3));
+ const points=new THREE.Points(head,new THREE.PointsMaterial({
+  color:color,map:sparkTexture,size:1.1,transparent:true,depthWrite:false,
+  blending:THREE.AdditiveBlending,fog:false}));
+ const lines=new THREE.LineSegments(tail,new THREE.LineBasicMaterial({
+  color:color,transparent:true,depthWrite:false,
+  blending:THREE.AdditiveBlending,fog:false}));
+ points.frustumCulled=lines.frustumCulled=false;
+ points.position.copy(origin);
+ lines.position.copy(origin);
+ scene.add(points,lines);
+ const at=vel.map(()=>new THREE.Vector3());
+ fireworks.push({points,lines,vel,at,age:0,life,gravity,drag,rocket:false});
+ return fireworks[fireworks.length-1];
+}
+
+function launchFirework(){
+ const start=new THREE.Vector3(
+  girl.position.x+(Math.random()-.5)*44,0,
+  girl.position.z-32-Math.random()*16);
+ const rocket=addBurst(start,[new THREE.Vector3((Math.random()-.5)*2,14+Math.random()*5,0)],
+  0xffe2a0,.8+Math.random()*.3,4,0);
+ rocket.rocket=true;
+}
+
+function explode(origin){
+ const color=fireColors[Math.floor(Math.random()*fireColors.length)];
+ const shape=Math.random();
+ const vel=[];
+ const count=130;
+ for(let i=0;i<count;i++){
+  const v=new THREE.Vector3();
+  if(shape<.25){
+   // heart shaped burst
+   const t=i/count*Math.PI*2;
+   v.set(16*Math.pow(Math.sin(t),3),
+    13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t),0).multiplyScalar(.42);
+  }else{
+   v.randomDirection().multiplyScalar(shape<.5?8:4+Math.random()*5);
+  }
+  vel.push(v);
+ }
+ addBurst(origin,vel,shape<.25?0xff5fae:color,2.6,2.6,1.1);
+ // bright white centre
+ const core=[];
+ for(let i=0;i<30;i++)core.push(new THREE.Vector3().randomDirection().multiplyScalar(2.5));
+ addBurst(origin,core,0xfff6d8,1.1,2,1.5);
+}
+
+function updateFireworks(dt){
+ for(let i=fireworks.length-1;i>=0;i--){
+  const f=fireworks[i];
+  f.age+=dt;
+  const head=f.points.geometry.attributes.position;
+  const tail=f.lines.geometry.attributes.position;
+  f.vel.forEach((v,j)=>{
+   v.y-=f.gravity*dt;
+   v.multiplyScalar(1-dt*f.drag);
+   const p=f.at[j];
+   p.addScaledVector(v,dt);
+   head.setXYZ(j,p.x,p.y,p.z);
+   tail.setXYZ(j*2,p.x,p.y,p.z);
+   tail.setXYZ(j*2+1,p.x-v.x*.14,p.y-v.y*.14,p.z-v.z*.14);
   });
+  head.needsUpdate=tail.needsUpdate=true;
+  const left=Math.max(0,1-f.age/f.life);
+  // sparkle as they die
+  const twinkle=left<.4?.5+Math.random()*.5:1;
+  f.points.material.opacity=f.rocket?1:Math.min(1,left*1.8)*twinkle;
+  f.lines.material.opacity=f.rocket?.9:left*.8;
+  if(f.age>=f.life){
+   const end=f.at[0].clone().addScaledVector(f.points.position,1);
+   for(const o of [f.points,f.lines]){
+    scene.remove(o);
+    o.geometry.dispose();
+    o.material.dispose();
+   }
+   fireworks.splice(i,1);
+   if(f.rocket&&finale)explode(end);
+  }
+ }
+}
 
-  updateControls();
+// =============================
+// STARS AND MOON
+// =============================
+const starData=new Float32Array(700*3);
+for(let i=0;i<700;i++){
+ starData[i*3]=(Math.random()-.5)*360;
+ starData[i*3+1]=8+Math.random()*90;
+ starData[i*3+2]=-220+Math.random()*10;
+}
+const starGeo=new THREE.BufferGeometry();
+starGeo.setAttribute('position',new THREE.BufferAttribute(starData,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({
+ color:0xffffff,map:sparkTexture,size:1.4,transparent:true,opacity:0,depthWrite:false,fog:false}));
+scene.add(stars);
 
-  const envelopeButton = document.getElementById('loveEnvelope');
-  const secretNote = document.getElementById('secretNote');
-  envelopeButton.addEventListener('click', () => {
-    const isOpen = envelopeButton.classList.toggle('open');
-    secretNote.classList.toggle('show', isOpen);
-    envelopeButton.setAttribute('aria-expanded', String(isOpen));
-    envelopeButton.querySelector('.envelope-hint').textContent =
-      isOpen ? 'A little message, just for you ❤️' : 'Tap the envelope to open it';
+const moon=sphere(scene,-14,-12,-200,5,5,.7,
+ new THREE.MeshBasicMaterial({color:0xf6f7ff,fog:false}));
+const moonGlow=sphere(scene,-14,-12,-201,8,8,.3,
+ new THREE.MeshBasicMaterial({color:0xbfcaff,transparent:true,opacity:0,depthWrite:false,fog:false}));
+
+function smooth(v){
+ v=THREE.MathUtils.clamp(v,0,1);
+ return v*v*(3-2*v);
+}
+
+// =============================
+// WELCOME SCREEN
+// =============================
+document.getElementById('welcomeName').textContent='Hi, '+CONFIG.herName;
+document.getElementById('start').addEventListener('click',()=>{
+ document.getElementById('welcome').style.display='none';
+ // the title and help show for a moment, then get out of the way
+ setTimeout(()=>{document.getElementById('title').style.opacity=0;},3500);
+ setTimeout(()=>{document.getElementById('hint').style.opacity=0;},9000);
+});
+
+// =============================
+// SUNSET BENCH
+// =============================
+const bench=new THREE.Group();
+bench.position.set(-6,0,-112);
+scene.add(bench);
+box(bench,0,.45,0,3,.14,.8,wood);
+box(bench,0,.82,.45,3,.22,.1,wood);
+for(const x of [-1.35,1.35]){
+ box(bench,x,.22,0,.15,.45,.7,wood);
+ box(bench,x,.65,.45,.1,.5,.1,wood);
+}
+
+// =============================
+// DANCE FLOOR
+// =============================
+const tiles=[];
+for(let i=0;i<5;i++){
+ for(let j=0;j<5;j++){
+  const tile=box(scene,-14.4+i*1.2,.04,-45.4+j*1.2,1.12,.08,1.12,
+   new THREE.MeshBasicMaterial({color:0xff9ccf}));
+  tiles.push(tile);
+ }
+}
+const tileColors=[0xff9ccf,0xffe08a,0x9fe8c0,0x9fd0ff,0xcbb0ff];
+
+// =============================
+// FERRIS WHEEL
+// =============================
+const wheelX=13,wheelY=7.4,wheelZ=-68,wheelR=7;
+const wheel=new THREE.Group();
+wheel.position.set(wheelX,wheelY,wheelZ-1.4);
+scene.add(wheel);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(wheelR,.14,8,64),mat(0xff8fc9));
+wheel.add(rim);
+for(let i=0;i<4;i++){
+ const spoke=box(wheel,0,0,0,wheelR*2,.1,.1,white);
+ spoke.rotation.z=i*Math.PI/4;
+}
+for(const x of [-3,3]){
+ const leg=box(scene,wheelX+x/2,wheelY/2,wheelZ-1.8,.25,8,.25,white);
+ leg.rotation.z=x>0?.39:-.39;
+}
+const cabins=[];
+for(let i=0;i<8;i++){
+ const cabin=new THREE.Group();
+ const colour=mat(tileColors[i%5]);
+ box(cabin,0,0,0,2.8,.18,1.6,colour);
+ box(cabin,0,3,0,3,.18,1.8,colour);
+ box(cabin,0,.55,-.75,2.8,.9,.1,colour);
+ for(const x of [-1.35,1.35]){
+  box(cabin,x,1.5,-.75,.1,3,.1,white);
+ }
+ scene.add(cabin);
+ cabins.push(cabin);
+}
+let wheelAngle=0;
+function updateWheel(){
+ wheel.rotation.z=wheelAngle;
+ cabins.forEach((c,i)=>{
+  const a=wheelAngle+i*Math.PI/4-Math.PI/2;
+  c.position.set(wheelX+Math.cos(a)*wheelR,wheelY+Math.sin(a)*wheelR,wheelZ);
+ });
+}
+
+// =============================
+// ACTIVITIES (sit, dance, ride)
+// =============================
+let activity=null;
+const actionButton=document.getElementById('action');
+const spots={
+ sit:{x:-6,z:-111,r:3.5,label:'Sit together ♡'},
+ dance:{x:-12,z:-43,r:3.5,label:'Dance with me ♡'},
+ ride:{x:13,z:-67,r:4,label:'Ride the Ferris wheel ♡'}
+};
+
+function nearSpot(){
+ return Object.keys(spots).find(k=>
+  Math.hypot(girl.position.x-spots[k].x,girl.position.z-spots[k].z)<spots[k].r
+ )||null;
+}
+
+actionButton.addEventListener('click',()=>{
+ if(activity==='cake'||(party&&!activity&&
+   Math.hypot(girl.position.x-cakeX,girl.position.z-cakeZ)<5)){
+  cakeTap();
+  return;
+ }
+ if(activity){
+  // step off / stand up
+  girl.position.set(spots[activity].x,0,spots[activity].z+(activity==='sit'?.6:0));
+  boy.position.set(girl.position.x-1.2,0,girl.position.z+.8);
+  activity=null;
+  return;
+ }
+ activity=nearSpot();
+ stopJoy();
+ if(activity==='ride'){
+  wheelAngle=0;
+  cameraYaw=0;
+ }
+});
+
+// remember where legs, shoes and arms normally are
+const poses=[girl,boy].map(c=>{
+ const parts=c.children[0].children;
+ const legs=parts.filter(m=>Math.abs(m.position.y-.38)<.01);
+ const shoes=parts.filter(m=>Math.abs(m.position.y-.12)<.01);
+ const arms=c===girl?girlArms:boyArms;
+ return {legs,shoes,arms};
+});
+
+function setSitting(on){
+ poses.forEach(p=>{
+  p.legs.forEach(l=>{
+   l.position.y=on?.6:.38;
+   l.position.z=on?.22:0;
+   if(on)l.rotation.x=-Math.PI/2;
   });
+  p.shoes.forEach(sh=>{
+   sh.position.y=on?.5:.12;
+   sh.position.z=on?.55:.08;
+  });
+ });
+}
+
+function updateActivity(dt,elapsed){
+ setSitting(activity==='sit');
+ poses.forEach(p=>p.arms.forEach(a=>a.rotation.z=0));
+
+ tiles.forEach((t,i)=>{
+  const speed=activity==='dance'?4:1;
+  t.material.color.setHex(tileColors[(i+Math.floor(elapsed*speed))%5]);
+ });
+
+ if(activity==='sit'){
+  girl.position.set(-5.35,0,-112);
+  boy.position.set(-6.65,0,-112);
+  girl.rotation.y=boy.rotation.y=Math.PI;
+ }
+
+ if(activity==='dance'){
+  const a=elapsed*1.4;
+  const hop=Math.abs(Math.sin(elapsed*6))*.18;
+  girl.position.set(-12+Math.cos(a)*.75,.08+hop,-43+Math.sin(a)*.75);
+  boy.position.set(-12-Math.cos(a)*.75,.08+hop,-43-Math.sin(a)*.75);
+  girl.rotation.y=Math.atan2(boy.position.x-girl.position.x,boy.position.z-girl.position.z);
+  boy.rotation.y=girl.rotation.y+Math.PI;
+  poses.forEach(p=>p.arms.forEach((arm,i)=>{
+   arm.rotation.z=(i===0?-1:1)*(.7+Math.sin(elapsed*6)*.3);
+  }));
+ }
+
+ if(activity==='ride')wheelAngle+=dt*.35;
+ else wheelAngle+=dt*.12;
+ updateWheel();
+
+ if(activity==='ride'){
+  const c=cabins[0].position;
+  girl.position.set(c.x+.65,c.y+.1,c.z);
+  boy.position.set(c.x-.65,c.y+.1,c.z);
+  girl.rotation.y=boy.rotation.y=0;
+ }
+
+ const near=activity||nearSpot();
+ actionButton.style.display=!finale&&near?'block':'none';
+ actionButton.textContent=activity?(activity==='ride'?'Get down':'Stand up / stop'):near?spots[near].label:'';
+}
+
+// =============================
+// NATURE DETAILS
+// =============================
+function speckle(base,colors,repX,repY){
+ const c=document.createElement('canvas');
+ c.width=c.height=256;
+ const g=c.getContext('2d');
+ g.fillStyle=base;
+ g.fillRect(0,0,256,256);
+ for(let i=0;i<2600;i++){
+  g.fillStyle=colors[i%colors.length];
+  g.fillRect(Math.random()*256,Math.random()*256,2,2+Math.random()*4);
+ }
+ const t=new THREE.CanvasTexture(c);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.repeat.set(repX,repY);
+ t.colorSpace=THREE.SRGBColorSpace;
+ return t;
+}
+ground.material=new THREE.MeshStandardMaterial({roughness:1,
+ map:speckle('#5f8f4e',['#4c7a3e','#76a85c','#8ab866','#527f45'],24,40)});
+sand.material=new THREE.MeshStandardMaterial({roughness:1,
+ map:speckle('#e6c49a',['#d4ae82','#f2d8b2','#c9a57c'],30,22)});
+
+// grass tufts (instanced, so it stays fast)
+const tufts=new THREE.InstancedMesh(
+ new THREE.ConeGeometry(.09,.45,4),mat(0x6fa352),900);
+const dummy=new THREE.Object3D();
+for(let i=0;i<900;i++){
+ let x=(2.8+Math.random()*24)*(i%2?1:-1);
+ let z=12-Math.random()*50;
+ if(insideGallery(x,z)||(x<-8.5&&z<-38.5)||(x>0&&z<-22&&z>-26))x=-3-Math.random()*4;
+ dummy.position.set(x,.14,z);
+ dummy.rotation.y=Math.random()*3;
+ dummy.scale.setScalar(.6+Math.random()*.8);
+ dummy.updateMatrix();
+ tufts.setMatrixAt(i,dummy.matrix);
+}
+scene.add(tufts);
+
+// forest around the park
+const trunkGeo=new THREE.CylinderGeometry(.22,.34,2.6,7);
+const leafGeo=new THREE.IcosahedronGeometry(1,1);
+const trunkMat=mat(0x6b4a35);
+const leafMats=[0x3f7a45,0x5a9a52,0x78ad55].map(mat);
+for(let i=0;i<60;i++){
+ let x=(19+Math.random()*24)*(i%2?1:-1);
+ const z=14-Math.random()*66;
+ if(x>0&&z>-33&&z<-15)x+=5;
+ const k=.8+Math.random()*.8;
+ const trunk=new THREE.Mesh(trunkGeo,trunkMat);
+ trunk.position.set(x,1.3*k,z);
+ trunk.scale.setScalar(k);
+ scene.add(trunk);
+ for(const [dx,dy,r] of [[0,3.2,1.6],[.8,2.8,1.1],[-.7,3.9,1]]){
+  const leaf=new THREE.Mesh(leafGeo,leafMats[i%3]);
+  leaf.position.set(x+dx*k,dy*k,z);
+  leaf.scale.setScalar(r*k);
+  scene.add(leaf);
+ }
+}
+
+// distant hills
+for(const x of [-58,58]){
+ for(let z=10;z>-60;z-=22){
+  sphere(scene,x,0,z,16,7+Math.random()*5,16,mat(0x5c8a62));
+ }
+}
+
+// bushes and rocks
+for(let i=0;i<30;i++){
+ const x=(7.5+Math.random()*1.5)*(i%2?1:-1);
+ const z=8-i*2;
+ if(!insideGallery(x,z)&&!(x>0&&z<-20&&z>-28))sphere(scene,x,.35,z,.7,.5,.7,leafMats[i%3]);
+ sphere(scene,x*1.9,.18,z-1,.45,.28,.4,mat(0x9a9a98));
+}
+
+// fountain
+const fountain={x:-11,z:-12};
+const stoneMat=mat(0xd9d3cc);
+const waterMat=new THREE.MeshStandardMaterial({color:0x6fc4e0,roughness:.2});
+for(const [r,h,y,m] of [[2.6,.5,.25,stoneMat],[2.3,.1,.52,waterMat],
+ [.35,1.6,1,stoneMat],[1.1,.2,1.75,stoneMat],[.9,.06,1.88,waterMat]]){
+ const part=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),m);
+ part.position.set(fountain.x,y,fountain.z);
+ scene.add(part);
+}
+const drops=[];
+for(let i=0;i<40;i++){
+ drops.push(sphere(scene,fountain.x,2,fountain.z,.06,.09,.06,waterMat));
+}
+
+// duck pond
+const pond={x:13,z:-45};
+const pondWater=new THREE.Mesh(new THREE.CircleGeometry(4,32),waterMat);
+pondWater.rotation.x=-Math.PI/2;
+pondWater.position.set(pond.x,.06,pond.z);
+scene.add(pondWater);
+for(let i=0;i<18;i++){
+ const a=i/18*Math.PI*2;
+ sphere(scene,pond.x+Math.cos(a)*4.1,.12,pond.z+Math.sin(a)*4.1,
+  .6,.3,.5,mat(0xaaa49c));
+}
+const ducks=[];
+for(let i=0;i<3;i++){
+ const duck=new THREE.Group();
+ sphere(duck,0,.25,0,.3,.22,.45,white);
+ sphere(duck,0,.55,.3,.18,.18,.18,white);
+ sphere(duck,0,.52,.49,.08,.05,.12,mat(0xffa33a));
+ scene.add(duck);
+ ducks.push(duck);
+}
+
+// butterflies and birds
+function makeFlyer(color,size){
+ const f=new THREE.Group();
+ const m=new THREE.MeshBasicMaterial({color:color,side:THREE.DoubleSide});
+ const wings=[-1,1].map(d=>{
+  const hinge=new THREE.Group();
+  box(hinge,d*size/2,0,0,size,.02,size*.6,m);
+  f.add(hinge);
+  return hinge;
+ });
+ scene.add(f);
+ return {f,wings};
+}
+const butterflies=[];
+for(let i=0;i<12;i++){
+ butterflies.push(makeFlyer([0xffd34d,0xff8fc9,0x8fd3ff][i%3],.22));
+}
+const birds=[];
+for(let i=0;i<5;i++)birds.push(makeFlyer(0x333344,.7));
+
+// decorated wheel: blinking bulbs, inner ring, heart hub, sign
+const bulbGeo=new THREE.SphereGeometry(.17,8,8);
+const bulbs=[];
+for(let i=0;i<40;i++){
+ const a=i/40*Math.PI*2;
+ const b=new THREE.Mesh(bulbGeo,new THREE.MeshBasicMaterial({color:0xfff2a8}));
+ b.position.set(Math.cos(a)*wheelR,Math.sin(a)*wheelR,.22);
+ wheel.add(b);
+ bulbs.push(b);
+}
+const inner=new THREE.Mesh(new THREE.TorusGeometry(wheelR*.55,.1,8,48),
+ new THREE.MeshBasicMaterial({color:0x9fe8ff}));
+wheel.add(inner);
+const hub=new THREE.Mesh(heart.geometry,heart.material);
+hub.scale.setScalar(1.1);
+hub.position.set(wheelX,wheelY-5.3,wheelZ+11.8*1.1-1);
+scene.add(hub);
+cabins.forEach((c,i)=>{
+ for(let j=-2;j<=2;j++){
+  sphere(c,j*.6,2.82,.9,.1,.1,.1,
+   new THREE.MeshBasicMaterial({color:tileColors[(i+j+5)%5]}));
+ }
+});
+const wheelSignCanvas=document.createElement('canvas');
+wheelSignCanvas.width=700;
+wheelSignCanvas.height=160;
+const wctx=wheelSignCanvas.getContext('2d');
+wctx.fillStyle='#d6336c';
+wctx.fillRect(0,0,700,160);
+wctx.fillStyle='#fff';
+wctx.font='bold 80px cursive';
+wctx.textAlign='center';
+wctx.fillText('Love Wheel ♡',350,108);
+const wheelSign=new THREE.Mesh(new THREE.PlaneGeometry(5,1.15),
+ new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(wheelSignCanvas)}));
+wheelSign.position.set(wheelX-8,3,wheelZ+1.5);
+scene.add(wheelSign);
+box(scene,wheelX-8,1.2,wheelZ+1.45,.2,2.4,.1,wood);
+
+function updateNature(t){
+ drops.forEach((d,i)=>{
+  const p=(t*.8+i/40)%1,a=i*2.4;
+  d.position.set(fountain.x+Math.cos(a)*p*1.6,
+   1.9+p*2-p*p*3.3,fountain.z+Math.sin(a)*p*1.6);
+ });
+ ducks.forEach((d,i)=>{
+  const a=t*.25+i*2.1;
+  d.position.set(pond.x+Math.cos(a)*2.4,0,pond.z+Math.sin(a)*2.4);
+  d.rotation.y=-a;
+ });
+ butterflies.forEach((b,i)=>{
+  b.f.position.set((i%2?5:-5)+Math.sin(t*.5+i)*2,
+   1.6+Math.sin(t*2+i)*.5,-i*4.5+Math.cos(t*.4+i)*2);
+  b.wings.forEach((w,j)=>w.rotation.z=(j?1:-1)*Math.sin(t*14+i)*.9);
+  b.f.visible=!finale;
+ });
+ birds.forEach((b,i)=>{
+  b.f.position.set(((t*4+i*5)%120)-60,17+i%3,-90-i*4);
+  b.wings.forEach((w,j)=>w.rotation.z=(j?1:-1)*Math.sin(t*6+i)*.5);
+  b.f.visible=!finale;
+ });
+ bulbs.forEach((b,i)=>{
+  b.material.color.setHex((i+Math.floor(t*4))%3?0xfff2a8:0xff5fae);
+ });
+}
+
+// =============================
+// MORE SCENERY ON THE SIDES
+// =============================
+ground.scale.x=2.5;
+ground.material.map.repeat.set(60,40);
+sand.scale.x=2.5;
+sand.material.map.repeat.set(75,22);
+ocean.scale.x=3;
+shallowWater.scale.x=3;
+waveBands.forEach(w=>w.scale.x=3);
+
+for(let i=0;i<22;i++){
+ const d=i%2?1:-1;
+ makePalm(d*(23+Math.random()*34),-56-Math.random()*65,.7+Math.random()*.6);
+}
+for(let i=0;i<50;i++){
+ const d=i%2?1:-1;
+ sphere(scene,d*(24+Math.random()*50),.3,-52-Math.random()*70,
+  .5+Math.random()*1.2,.4+Math.random()*.6,.5+Math.random(),mat(i%3?0x9d968c:0x6f9a58));
+}
+// beach umbrellas
+for(const [x,z,c] of [[-17,-86,0xff8fb8],[-27,-108,0x7fcbe8],[19,-96,0xffd36b],[29,-113,0xc9a7ff]]){
+ box(scene,x,1.5,z,.15,3,.15,white);
+ const top=new THREE.Mesh(new THREE.ConeGeometry(2.2,1,12),mat(c));
+ top.position.set(x,3.2,z);
+ scene.add(top);
+ box(scene,x+1.2,.08,z+.6,1.4,.08,2.6,mat(c));
+}
+// green headlands, islands and little boats
+for(const d of [-1,1]){
+ for(let i=0;i<5;i++){
+  sphere(scene,d*(68+i*7),0,-70-i*22,18,9+Math.random()*7,18,mat(0x4f8462));
+ }
+ sphere(scene,d*48,0,-188,14,5,7,mat(0x3f6f5a));
+ const bx=d*27,bz=-150-(d>0?18:0);
+ box(scene,bx,.6,bz,4,.9,1.6,wood);
+ box(scene,bx,2.6,bz,.15,3.4,.15,white);
+ const sail=new THREE.Mesh(new THREE.ConeGeometry(1.3,2.8,3),white);
+ sail.position.set(bx+.8,2.8,bz);
+ scene.add(sail);
+}
+
+// inner hands reach out and meet in the middle
+const handPairs=[girl,boy].map(c=>c.children[0].children.filter(m=>
+ Math.abs(m.position.y-.65)<.01));
+// =============================
+// CAKE PARTY AND SKY LANTERNS
+// =============================
+const cakeX=6,cakeZ=-101;
+const party3d=new THREE.Group();
+party3d.position.set(cakeX,0,cakeZ);
+scene.add(party3d);
+
+function cylinder(r,h,y,material,parent){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32),material);
+ m.position.y=y;
+ (parent||party3d).add(m);
+ return m;
+}
+// stage, rug and table
+cylinder(4.2,.08,.04,mat(0xb98a6a));
+cylinder(3,.04,.09,mat(0xf7c9dd));
+cylinder(.18,.8,.5,white);
+cylinder(1.05,.1,.95,white);
+// three tier cake
+const cream=mat(0xfff3e6),icing=mat(0xff8fb8);
+cylinder(.7,.32,1.16,cream);
+cylinder(.72,.07,1.33,icing);
+cylinder(.5,.28,1.5,cream);
+cylinder(.52,.06,1.66,icing);
+cylinder(.3,.22,1.8,cream);
+cylinder(.32,.05,1.93,icing);
+for(let i=0;i<16;i++){
+ const a=i/16*Math.PI*2;
+ sphere(party3d,Math.cos(a)*.7,1.38,Math.sin(a)*.7,.07,.08,.07,mat(0xd93654));
+}
+const flames=[];
+for(const x of [-.14,0,.14]){
+ box(party3d,x,2.07,0,.035,.24,.035,pink);
+ flames.push(sphere(party3d,x,2.24,0,.035,.07,.035,
+  new THREE.MeshBasicMaterial({color:0xffc14d})));
+}
+const slice=box(party3d,0,1.16,.68,.26,.32,.22,icing);
+slice.visible=false;
+const knife=box(party3d,.1,2.6,.75,.06,.06,.8,
+ new THREE.MeshStandardMaterial({color:0xdfe6ee,metalness:.6,roughness:.3}));
+knife.visible=false;
+
+// arch with year, balloons and string lights
+for(const x of [-3.2,3.2]){
+ box(party3d,x,2.2,-2.2,.16,4.4,.16,white);
+ for(let i=0;i<4;i++){
+  sphere(party3d,x+(i%2?.3:-.3),3.4+i*.4,-2.1,.34,.42,.34,mat([0xff8fb8,0xffd36b,0xc9a7ff,0x9fd0ff][i]));
+ }
+}
+const yearCanvas=document.createElement('canvas');
+yearCanvas.width=800;
+yearCanvas.height=200;
+const yctx=yearCanvas.getContext('2d');
+yctx.fillStyle='#ffe9a8';
+yctx.font='bold 110px cursive';
+yctx.textAlign='center';
+yctx.fillText('♡ 2027 ♡',400,140);
+const yearSign=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),
+ new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(yearCanvas),transparent:true}));
+yearSign.position.set(0,4.4,-2.2);
+party3d.add(yearSign);
+
+// one warm light for the party (off until night)
+const partyLight=new THREE.PointLight(0xffc48a,0,16);
+partyLight.position.set(cakeX,3.6,cakeZ+2);
+scene.add(partyLight);
+
+// soft glow on every lantern at night
+const glows=[];
+function addGlow(x,y,z,size,colour){
+ const g=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:sparkTexture,color:colour||0xffb45a,transparent:true,opacity:0,
+  depthWrite:false,blending:THREE.AdditiveBlending}));
+ g.position.set(x,y,z);
+ g.scale.set(size,size,1);
+ scene.add(g);
+ glows.push(g);
+}
+for(let z=5;z>-55;z-=5){
+ for(const x of [-3.3,3.3]){
+  if(!(x>0&&z<=-20&&z>=-30))addGlow(x,1.58,z,2.2);
+ }
+}
+for(const x of [-8,8]){
+ for(const z of [-72,-91,-108])addGlow(x,1.4,z,2.4);
+}
+for(let i=0;i<=16;i++){
+ const x=-3.2+i*.4,y=3.75-Math.sin(i/16*Math.PI)*.45;
+ sphere(party3d,x,y,-2.15,.08,.1,.08,
+  new THREE.MeshBasicMaterial({color:tileColors[i%5]}));
+ addGlow(cakeX+x,y,cakeZ-2.1,.8,tileColors[i%5]);
+}
+addGlow(wheelX,wheelY,wheelZ,17,0x8a5cff);
+addGlow(-12,1,-43,9,0xff7ac0);
+addGlow(cakeX,2.3,cakeZ,1.5);
+
+// sky lanterns
+const lanternGeo=new THREE.CylinderGeometry(.42,.3,.75,12,1,true);
+const lanternMat=new THREE.MeshBasicMaterial({color:0xffa64d,side:THREE.DoubleSide,fog:false});
+function makeLantern(){
+ const l=new THREE.Group();
+ l.add(new THREE.Mesh(lanternGeo,lanternMat));
+ const g=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:sparkTexture,color:0xff9a3c,transparent:true,opacity:.75,
+  depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+ g.scale.set(2,2,1);
+ l.add(g);
+ l.visible=false;
+ scene.add(l);
+ return l;
+}
+const ourLantern=makeLantern();
+const skyLanterns=[];
+for(let i=0;i<60;i++)skyLanterns.push(makeLantern());
+let lanternsFlying=false;
+function releaseLanterns(){
+ lanternsFlying=true;
+ skyLanterns.forEach(l=>{
+  l.visible=true;
+  l.position.set(cakeX+(Math.random()-.5)*40,1+Math.random()*9,cakeZ-6-Math.random()*40);
+ });
+}
+
+// where we stand to hold the lantern, away from the cake
+const holdX=-1,holdZ=-101;
+// the two inner arms and hands reach the lantern
+const holders=[[girlArms[0],handPairs[0][0],-1],[boyArms[1],handPairs[1][1],1]];
+function resetHolders(){
+ holders.forEach(([arm,hand,d])=>{
+  const x=arm===girlArms[0]?.42:.43;
+  arm.position.set(d*x,.95,0);
+  hand.position.set(d*x,.65,.02);
+ });
+}
+function holdingPose(y){
+ holders.forEach(([arm,hand,d])=>{
+  arm.position.set(d*.37,1.22,.18);
+  arm.rotation.set(-1.4,0,0);
+  hand.position.set(d*.3,y,.38);
+ });
+}
+
+// cake cutting steps
+let cakeStage=0,cakeTime=0;
+const wishText=document.getElementById('wishText');
+function cakeTap(){
+ if(activity!=='cake'){
+  activity='cake';
+  cakeStage=1;
+  cakeTime=0;
+  cameraYaw=0;
+  stopJoy();
+  slice.visible=false;
+  ourLantern.visible=false;
+ }else if(cakeStage===2){
+  cakeStage=3;
+  ourLantern.visible=true;
+  ourLantern.scale.setScalar(1.4);
+  ourLantern.position.set(holdX,1.3,holdZ+.35);
+ }else if(cakeStage===3){
+  cakeStage=4;
+  releaseLanterns();
+ }else if(cakeStage===4){
+  activity=null;
+  cakeStage=0;
+  girl.position.set(cakeX,0,cakeZ+4.5);
+ }
+}
+
+function updateParty(dt,t,night){
+ flames.forEach((f,i)=>{f.scale.y=.07+Math.sin(t*14+i*2)*.015;});
+ glows.forEach((g,i)=>{g.material.opacity=night*(.7+Math.sin(t*3+i)*.1);});
+ partyLight.intensity=night*14;
+
+ // blinking
+ const blink=(t%3.6)<.13;
+ eyeParts.forEach(e=>{e.m.scale.y=blink?e.h*.12:e.h;});
+
+ let text='';
+ knife.visible=false;
+ resetArms();
+ if(activity==='cake'){
+  const up=cakeStage>2;
+  const px=up?holdX:cakeX,gap=up?.85:.75;
+  girl.position.set(px+gap,up?0:.08,up?holdZ:cakeZ-1.15);
+  boy.position.set(px-gap,up?0:.08,up?holdZ:cakeZ-1.15);
+  girl.rotation.y=boy.rotation.y=0;
+  if(cakeStage===1){
+   cakeTime+=dt;
+   if(cakeTime>12.5){
+    cakeStage=2;
+    for(let i=0;i<4;i++)launchFirework();
+   }
+  }else if(cakeStage===2){
+   text='Happy New Year, my love '+CONFIG.herName+' ♡';
+  }else if(cakeStage===3){
+   text='Make a wish, and hold our lantern...';
+   holdingPose(1.35);
+   ourLantern.position.set(holdX,1.3+Math.sin(t*2)*.04,holdZ+.35);
+  }else{
+   text='There goes our wish ♡';
+   poses.forEach(p=>p.arms.forEach(a=>{a.rotation.x=-2.4;}));
+  }
+ }
+ wishText.textContent=text;
+ wishText.style.display=text?'block':'none';
+
+ if(cakeStage===4||(lanternsFlying&&ourLantern.visible&&cakeStage===0)){
+  ourLantern.position.y+=dt*1.2;
+  ourLantern.position.z-=dt*.8;
+ }
+ if(lanternsFlying){
+  skyLanterns.forEach((l,i)=>{
+   l.position.y+=dt*(1.1+(i%5)*.2);
+   l.position.x+=Math.sin(t*.6+i)*dt*.3;
+   if(l.position.y>45)l.visible=false;
+  });
+ }
+
+ if(party&&!finale){
+  const near=Math.hypot(girl.position.x-cakeX,girl.position.z-cakeZ)<5;
+  if(activity==='cake'){
+   actionButton.style.display=cakeStage===1?'none':'block';
+   actionButton.textContent=cakeStage===2?'Light our lantern ♡':
+    cakeStage===3?'Let it fly ♡':'Walk again ♡';
+  }else if(!activity&&near){
+   actionButton.style.display='block';
+   actionButton.textContent='Cut our cake ♡';
+  }
+ }
+}
+
+// =============================
+// LIFELIKE MOTION
+// =============================
+// soft shadows under both of you
+const shadows=[girl,boy].map(()=>{
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(.55,24),
+  new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;
+ scene.add(sh);
+ return sh;
+});
+
+// falling blossom petals
+const petals=new THREE.InstancedMesh(new THREE.CircleGeometry(.09,6),
+ new THREE.MeshBasicMaterial({color:0xffc1d9,side:THREE.DoubleSide}),90);
+petals.frustumCulled=false;
+scene.add(petals);
+const petalData=[];
+for(let i=0;i<90;i++){
+ petalData.push({x:(Math.random()-.5)*18,y:Math.random()*7,z:(Math.random()-.5)*22,s:.3+Math.random()*.5});
+}
+const petalDummy=new THREE.Object3D();
+
+function lifelike(dt,t,moving){
+ petalData.forEach((p,i)=>{
+  p.y-=p.s*dt;
+  if(p.y<0)p.y=7;
+  petalDummy.position.set(p.x+Math.sin(t+i)*.6,p.y,
+   Math.max(girl.position.z,-55)+p.z);
+  petalDummy.rotation.set(t*p.s*3+i,t+i,0);
+  petalDummy.updateMatrix();
+  petals.setMatrixAt(i,petalDummy.matrix);
+ });
+ petals.instanceMatrix.needsUpdate=true;
+
+ [girl,boy].forEach((who,n)=>{
+  shadows[n].position.set(who.position.x,.13,who.position.z);
+  shadows[n].visible=activity!=='ride'&&activity!=='sit';
+  const body=who.children[0];
+  // breathing, and a gentle sway while walking
+  body.scale.y=1+Math.sin(t*2+n)*.01;
+  body.rotation.z=moving?Math.sin(t*10+n*.3)*.045:0;
+  body.rotation.x=moving?.07:0;
+  if(activity)return;
+
+  const p=poses[n];
+  // legs swing from the hip, feet lift as they come forward
+  p.legs.forEach((leg,j)=>{
+   const a=leg.rotation.x;
+   leg.position.y=.66-Math.cos(a)*.28;
+   leg.position.z=-Math.sin(a)*.28;
+   const shoe=p.shoes[j];
+   const lift=moving?Math.max(0,Math.cos(t*10)*(j?-1:1))*.12:0;
+   shoe.position.y=.66-.54*Math.cos(a)-.08*Math.sin(a)+lift;
+   shoe.position.z=-.54*Math.sin(a)+.08*Math.cos(a);
+   shoe.rotation.x=a*.5;
+  });
+  // the free arm swings from the shoulder
+  const arm=n===0?girlArms[0]:boyArms[1];
+  const hand=handPairs[n][n===0?0:1];
+  const a=arm.rotation.x;
+  arm.position.y=1.25-Math.cos(a)*.3;
+  arm.position.z=-Math.sin(a)*.3;
+  hand.position.y=1.25-Math.cos(a)*.6;
+  hand.position.z=.02-Math.sin(a)*.6;
+ });
+}
+
+// =============================
+// DANCE, CAKE SCENE AND KISSES
+// =============================
+let shot=null,danceTime=0,puffClock=0;
+
+function resetArms(){
+ [girlArms,boyArms].forEach((arms,n)=>arms.forEach((arm,j)=>{
+  const x=(j?1:-1)*(n?.43:.42);
+  arm.position.set(x,.95,0);
+  arm.rotation.z=0;
+  handPairs[n][j].position.set(x,.65,.02);
+ }));
+}
+// n: 0 girl, 1 boy. j: 0 one arm, 1 the other
+function reach(n,j,hx,hy,hz){
+ const d=j?1:-1;
+ const arm=(n?boyArms:girlArms)[j];
+ const dx=d*hx-d*.36,dy=hy-1.22,dz=hz;
+ const len=Math.hypot(dx,dy,dz)||1;
+ arm.position.set((d*.36+d*hx)/2,(1.22+hy)/2,dz/2);
+ arm.rotation.set(-Math.atan2(dz,-dy),0,Math.asin(THREE.MathUtils.clamp(dx/len,-1,1)));
+ handPairs[n][j].position.set(d*hx,hy,hz);
+}
+function face(a,b){
+ a.rotation.y=Math.atan2(b.position.x-a.position.x,b.position.z-a.position.z);
+}
+
+// little hearts and candle smoke
+function glyphTexture(text,colour){
+ const c=document.createElement('canvas');
+ c.width=c.height=128;
+ const g=c.getContext('2d');
+ g.fillStyle=colour;
+ g.font='100px serif';
+ g.textAlign='center';
+ g.fillText(text,64,100);
+ return new THREE.CanvasTexture(c);
+}
+const heartTexture=glyphTexture('♥','#ff5f9e');
+const puffs=[];
+for(let i=0;i<40;i++){
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:i<24?heartTexture:sparkTexture,color:i<24?0xffffff:0xaaaab5,
+  transparent:true,opacity:0,depthWrite:false}));
+ scene.add(sp);
+ puffs.push({sp,age:9});
+}
+function puff(isHeart,x,y,z){
+ const list=isHeart?puffs.slice(0,24):puffs.slice(24);
+ const p=list.find(q=>q.age>2);
+ if(!p)return;
+ p.age=0;
+ p.sp.position.set(x+(Math.random()-.5)*.6,y,z+(Math.random()-.5)*.3);
+ const size=isHeart?.28+Math.random()*.2:.3;
+ p.sp.scale.set(size,size,1);
+}
+
+function romance(dt,t){
+ shot=null;
+ puffClock+=dt;
+ const beat=puffClock>.22;
+ if(beat)puffClock=0;
+ let eyesClosed=false;
+
+ // ---- dance: four moves that take turns
+ if(activity==='dance'){
+  danceTime+=dt;
+  const move=Math.floor(danceTime/4)%4;
+  const k=(danceTime%4)/4;
+  const cx=-12,cz=-43,step=Math.sin(danceTime*4);
+  let gx=cx+.65,bx=cx-.65,gz=cz,bz=cz,hop=Math.abs(step)*.07;
+  if(move===0){
+   // side to side, holding both hands
+   gx+=step*.35;bx+=step*.35;
+  }else if(move===2){
+   // waltz around each other
+   const a=danceTime*1.6;
+   gx=cx+Math.cos(a)*.65;gz=cz+Math.sin(a)*.65;
+   bx=cx-Math.cos(a)*.65;bz=cz-Math.sin(a)*.65;
+  }else if(move===3){
+   hop=Math.abs(Math.sin(danceTime*6))*.3;
+  }
+  girl.position.set(gx,.08+hop,gz);
+  boy.position.set(bx,.08+hop,bz);
+  face(girl,boy);face(boy,girl);
+  girl.children[0].rotation.set(0,0,step*.08);
+  boy.children[0].rotation.set(0,0,-step*.08);
+  if(move===0||move===2){
+   for(const n of [0,1])for(const j of [0,1])reach(n,j,.34,1.18,.55);
+  }else if(move===1){
+   // she twirls under his raised hand
+   girl.rotation.y+=smooth(k)*Math.PI*4;
+   reach(1,0,.3,2.5,.45);
+   reach(0,1,.45,2.55,.2);
+  }else{
+   for(const n of [0,1])for(const j of [0,1])reach(n,j,.85,1.9+step*.25,.1);
+  }
+  if(beat&&Math.random()<.5)puff(true,cx,2.8,cz);
+ }else{
+  danceTime=0;
+ }
+
+ // ---- cake: blow the candles, cut, step out, hug, kiss
+ let blown=false;
+ slice.visible=false;
+ if(activity==='cake'&&cakeStage<3){
+  const T=cakeStage===1?cakeTime:13;
+  const out=smooth((T-6)/2.2);
+  const hug=smooth((T-8.2)/1.2);
+  const kiss=smooth((T-9.8)/1)*(1-smooth((T-12)/.8));
+  [girl,boy].forEach((who,n)=>{
+   const d=n?-1:1;
+   // walk around the table, then close together
+   const sideX=d*(.75+Math.sin(out*Math.PI)*1.5);
+   const x=sideX+(d*.56-d*.75)*out-d*.08*kiss;
+   const z=-1.15+3.55*out;
+   who.position.set(cakeX+x,.08,cakeZ+z);
+   const walking=out>0&&out<1;
+   if(walking){
+    who.rotation.y=Math.atan2(d*Math.cos(out*Math.PI)*.6,1);
+    who.position.y+=Math.abs(Math.sin(T*10))*.07;
+    poses[n].legs.forEach((l,j)=>{l.rotation.x=Math.sin(T*10)*(j?-.5:.5);});
+   }else{
+    who.rotation.y=out<1?0:-d*Math.PI/2*hug;
+   }
+   // lean in to blow, then to hug
+   const blow=smooth((T-.8)/.8)*(1-smooth((T-2.8)/.6));
+   who.children[0].rotation.set(blow*.3+kiss*.05,0,0);
+  });
+  if(hug>0){
+   for(const j of [0,1]){
+    reach(0,j,.42,1.2+.15*hug,.2+.45*hug);
+    reach(1,j,.45,1.0+.1*hug,.2+.45*hug);
+   }
+  }else if(T>3.4&&T<6){
+   reach(0,0,.2,1.45,.7);
+   reach(1,1,.2,1.45,.7);
+  }
+  blown=T>2.1;
+  if(beat&&T>2.1&&T<3.4)puff(false,cakeX,2.3,cakeZ);
+  knife.visible=T>3.2&&T<6;
+  knife.position.y=2.5-smooth((T-3.6)/1.8)*1.35;
+  slice.visible=T>5.4;
+  slice.position.z=.68+smooth((T-5.4)/.8)*.3;
+  if(beat&&T>9.8)puff(true,cakeX,2.5,cakeZ+2.4);
+  eyesClosed=kiss>.6;
+  if(cakeStage===1){
+   wishText.textContent=T<2.1?'Make a wish and blow... ♡':T<6?'Now we cut it together':T<9.8?'Come here...':'♥';
+  }
+  shot=T<6?{x:cakeX,y:2.9,z:cakeZ+4.8,lx:cakeX,ly:1.9,lz:cakeZ-.4}
+   :{x:cakeX,y:2.7,z:cakeZ+8,lx:cakeX,ly:1.8,lz:cakeZ+2.2};
+ }else if(activity==='cake'){
+  slice.visible=true;
+  blown=true;
+ }else if(party){
+  slice.visible=true;
+  blown=true;
+ }
+ flames.forEach(f=>{f.visible=!blown;});
+
+ // ---- bench: stand up together for a forehead kiss
+ if(activity==='sit'&&finale&&showTime>9){
+  setSitting(false);
+  const up=smooth((showTime-9)/1.2);
+  const close=smooth((showTime-10.2)/1.6);
+  // he rises a little, she bows her head, his lips meet her forehead
+  const gap=.95-.235*close;
+  girl.position.set(-6+gap,0,-112-1.3*up);
+  boy.position.set(-6-gap,.52*close,-112-1.3*up);
+  face(girl,boy);face(boy,girl);
+  girl.children[0].rotation.set(.08*close,0,0);
+  boy.children[0].rotation.set(.2*close,0,0);
+  for(const j of [0,1]){
+   reach(0,j,.4,1.15,.55*close+.05);
+   reach(1,j,.5,1.2,.75*close+.05);
+  }
+  eyesClosed=close>.7;
+  if(beat&&close>.95&&Math.random()<.4)puff(true,-6,3.2,-113.3);
+  if(showTime>11&&showTime<14.6){
+   wishText.textContent='A kiss on your forehead, '+CONFIG.herName+' \u2661';
+   wishText.style.display='block';
+  }
+  shot={x:-6,y:2.6,z:-107.6,lx:-6,ly:3.2,lz:-113.3};
+ }
+
+ if(eyesClosed)eyeParts.forEach(e=>{e.m.scale.y=e.h*.1;});
+
+ // shadows stay under us
+ if(activity)[girl,boy].forEach((who,n)=>shadows[n].position.set(who.position.x,.13,who.position.z));
+
+ puffs.forEach(p=>{
+  p.age+=dt;
+  p.sp.position.y+=dt*.6;
+  p.sp.material.opacity=Math.max(0,1-p.age/2);
+ });
+}
+
+// =============================
+// MAIN GAME LOOP
+// =============================
+
+const clock=new THREE.Clock();
+const direction=new THREE.Vector3();
+
+const status=document.getElementById('status');
+const currentSky=new THREE.Color();
+
+function holdHands(on){
+ [[girlArms[1],handPairs[0][1],1,.42],[boyArms[0],handPairs[1][0],-1,.43]].forEach(([arm,hand,d,x])=>{
+  if(on){
+   arm.rotation.x=0;
+   arm.rotation.z=d*.4;
+  }
+  arm.position.x=d*(on?x+.03:x);
+  hand.position.x=d*(on?.55:x);
+  hand.position.y=on?.72:.65;
+ });
+}
+function blockWall(x1,x2,z1,z2){
+ const p=girl.position;
+ if(p.x<=x1||p.x>=x2||p.z<=z1||p.z>=z2)return;
+ const gaps=[p.x-x1,x2-p.x,p.z-z1,z2-p.z];
+ const side=gaps.indexOf(Math.min(...gaps));
+ if(side===0)p.x=x1;
+ if(side===1)p.x=x2;
+ if(side===2)p.z=z1;
+ if(side===3)p.z=z2;
+}
+
+function animate(){
+
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(clock.getDelta(),.04);
+ const elapsed=clock.elapsedTime;
+ const moving=!finale&&!activity&&Math.hypot(inputX,inputY)>.12;
+
+ // Walking animation
+ const swing=moving
+  ?Math.sin(elapsed*10)*.55
+  :0;
+
+ girlLegs.forEach((leg,i)=>{
+  leg.rotation.x=swing*(i===0?1:-1);
+ });
+
+ girlArms.forEach((arm,i)=>{
+  arm.rotation.x=swing*(i===0?-1:1);
+ });
+
+ boyLegs.forEach((leg,i)=>{
+  leg.rotation.x=swing*(i===0?1:-1)*.8;
+ });
+
+ boyArms.forEach((arm,i)=>{
+  arm.rotation.x=swing*(i===0?-1:1)*.8;
+ });
+
+ // Girl movement relative to camera direction
+ if(moving){
+
+  const dx=
+   inputX*Math.cos(cameraYaw)
+   +inputY*Math.sin(cameraYaw);
+
+  const dz=
+   -inputX*Math.sin(cameraYaw)
+   +inputY*Math.cos(cameraYaw);
+
+  const len=Math.hypot(dx,dz)||1;
+
+  direction.set(dx/len,0,dz/len);
+
+  girl.position.addScaledVector(direction,dt*4);
+
+  const want=Math.atan2(direction.x,direction.z)-girl.rotation.y;
+  girl.rotation.y+=Math.atan2(Math.sin(want),Math.cos(want))*Math.min(1,dt*10);
+ }
+
+ // stay inside the world (not into the sea)
+ girl.position.x=THREE.MathUtils.clamp(girl.position.x,-22,22);
+ girl.position.z=THREE.MathUtils.clamp(girl.position.z,-122,12);
+
+ // don't walk through the fountain or the pond
+ for(const [o,r] of [[fountain,3],[pond,4.6]]){
+  const dx=girl.position.x-o.x,dz=girl.position.z-o.z;
+  const d=Math.hypot(dx,dz);
+  if(d<r&&d>0){
+   girl.position.x=o.x+dx/d*r;
+   girl.position.z=o.z+dz/d*r;
+  }
+ }
+
+ // gallery walls
+ blockWall(9.8,18.2,-29.4,-28.5);
+ blockWall(9.8,18.2,-19.5,-18.6);
+ blockWall(17.4,18.4,-29.4,-18.6);
+ blockWall(9.7,10.3,-29.4,-25.5);
+ blockWall(9.7,10.3,-22.5,-18.6);
+
+ // Boy walks beside her
+ if(!activity){
+  const turn=girl.rotation.y-sideAngle;
+  sideAngle+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*7);
+  boy.position.set(
+   girl.position.x+Math.cos(sideAngle)*1.1,0,
+   girl.position.z-Math.sin(sideAngle)*1.1);
+  boy.rotation.y=sideAngle;
+ }
+
+ // Small walking bounce
+ girl.position.y=moving
+  ?Math.abs(Math.sin(elapsed*10))*.07
+  :0;
+
+ boy.position.y=moving
+  ?Math.abs(Math.sin(elapsed*10))*.07
+  :0;
+
+ updateActivity(dt,elapsed);
+ updateNature(elapsed);
+ holdHands(!activity);
+ lifelike(dt,elapsed,moving);
+
+ // =============================
+ // SUNSET TRANSITION
+ // =============================
+
+ const beachProgress=THREE.MathUtils.clamp(
+  (-girl.position.z-35)/70,
+  0,1
+ );
+
+ // sit on the bench: sunset, moonrise, fireworks, then the wish
+ if(activity==='sit'&&!party){
+  if(!finale){
+   sitTime+=dt;
+   if(sitTime>1)setFinale(true);
+  }else{
+   showTime+=dt;
+  }
+ }else{
+  sitTime=0;
+ }
+
+ const night=party?1:finale?smooth(showTime/8):0;
+ const rise=party?1:finale?smooth((showTime-2)/8):0;
+
+ currentSky.copy(gardenSky).lerp(sunsetSky,beachProgress).lerp(nightSky,night);
+ scene.background.copy(currentSky);
+ scene.fog.color.copy(currentSky);
+ hemi.intensity=2.2-1.4*night;
+ sunlight.intensity=2-1.6*night;
+ cloudMat.opacity=.85*(1-night);
+ stars.material.opacity=smooth((night-.4)/.6);
+ moon.position.y=moonGlow.position.y=-12+34*rise;
+ moonGlow.material.opacity=.25*rise;
+
+ if(finale&&showTime>7){
+  nextFirework-=dt;
+  if(nextFirework<=0){
+   launchFirework();
+   if(Math.random()<.4)launchFirework();
+   nextFirework=.55;
+  }
+ }
+ updateFireworks(dt);
+
+ if(finale&&showTime>14.8){
+  const card=document.getElementById('finale');
+  card.style.display='flex';
+  if(showTime>15)card.className='show';
+ }
+
+ updateParty(dt,elapsed,night);
+ romance(dt,elapsed);
+
+ // drifting clouds
+ clouds.forEach(c=>{
+  c.visible=night<.95;
+  c.position.x+=dt*.6;
+  if(c.position.x>75)c.position.x=-75;
+ });
+
+ // the sun sinks as we get closer, then sets when we sit
+ sunsetSun.position.y=sunGlow.position.y=30-20*beachProgress-45*night;
+ sunsetSun.visible=sunGlow.visible=night<.6;
+
+ // hide the roof while inside the gallery
+ const indoors=insideGallery(girl.position.x,girl.position.z)&&girl.position.x>10;
+ frontWall.visible=!(indoors&&camera.position.x<10.4);
+ roof.visible=!(indoors&&(camera.position.y>4.9||camera.position.x<10));
+
+ if(girl.position.z>-60){
+  status.textContent='Explore our little world together ♡';
+ }else if(girl.position.z>-105){
+  status.textContent='The sunset is waiting for us... ♡';
+ }else{
+  status.textContent='Find our bench and sit with me ♡';
+ }
+ if(party)status.textContent='Our cake is waiting near the bench ♡';
+
+ // =============================
+ // BEACH ANIMATIONS
+ // =============================
+
+ waveBands.forEach((wave,i)=>{
+  wave.position.z=-132-i*5.5+
+   Math.sin(elapsed*.7+i)*.8;
+
+  wave.material.opacity=
+   .22+Math.sin(elapsed*1.5+i)*.08;
+ });
+
+ sunsetSun.scale.setScalar(
+  8*(1+Math.sin(elapsed*.5)*.015)
+ );
+ sunsetSun.scale.z=.7;
+
+ sunGlow.material.opacity=
+  .18+Math.sin(elapsed*.7)*.04;
+
+ // =============================
+ // ORBIT CAMERA
+ // =============================
+
+ if(!insideGallery(girl.position.x,girl.position.z)){
+  galleryTurned=false;
+ }else if(!galleryTurned&&!active){
+  const diff=-Math.PI/2-cameraYaw;
+  const turn=Math.atan2(Math.sin(diff),Math.cos(diff));
+  cameraYaw+=turn*Math.min(1,dt*3);
+  if(Math.abs(turn)<.03||cameraPointerId!==null)galleryTurned=true;
+ }
+
+ const inRoom=insideGallery(girl.position.x,girl.position.z);
+ const distance=inRoom?6:10;
+
+ const horizontalDistance=
+  Math.cos(cameraPitch)*distance;
+
+ const camPos=new THREE.Vector3(
+  girl.position.x+Math.sin(cameraYaw)*horizontalDistance,
+  girl.position.y+Math.sin(cameraPitch)*distance,
+  girl.position.z+Math.cos(cameraYaw)*horizontalDistance
+ );
+
+ if(activity==='ride'){
+  camPos.set(girl.position.x,girl.position.y+3,girl.position.z+13);
+ }
+
+ const flying=activity==='cake'&&cakeStage===4;
+ if(activity==='cake'){
+  if(cakeStage<3)camPos.set(cakeX,3.8,cakeZ+8.5);
+  else camPos.set(holdX,flying?3.5:2.8,holdZ+(flying?11:7));
+ }
+
+ // finale: look out at the sea and the fireworks
+ if(finale){
+  camPos.set(girl.position.x,girl.position.y+4,girl.position.z+12);
+ }
+
+ // keep the camera between the gallery walls (the front is open)
+ if(inRoom&&!finale){
+  camPos.x=Math.min(camPos.x,17.2);
+  camPos.z=THREE.MathUtils.clamp(camPos.z,-28.2,-19.8);
+  camPos.y=THREE.MathUtils.clamp(camPos.y,2.6,4.6);
+ }
+
+ if(shot)camPos.set(shot.x,shot.y,shot.z);
+
+ camera.position.lerp(camPos,Math.min(1,dt*(finale?1:5)));
+
+ if(inRoom&&!finale){
+  camera.position.x=Math.min(camera.position.x,17.2);
+  camera.position.z=THREE.MathUtils.clamp(camera.position.z,-28.2,-19.8);
+ }
+
+ lookPoint.lerp(new THREE.Vector3(
+  girl.position.x,
+  girl.position.y+(finale?6:flying?7:1.15),
+  girl.position.z-(finale||flying?10:0)
+ ),Math.min(1,dt*(finale?.8:8)));
+ if(shot)lookPoint.lerp(new THREE.Vector3(shot.lx,shot.ly,shot.lz),Math.min(1,dt*2));
+ camera.lookAt(lookPoint);
+
+ renderer.render(scene,camera);
+}
+
+animate();
+
+// =============================
+// RESIZE
+// =============================
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+
 </script>
 </body>
 </html>
